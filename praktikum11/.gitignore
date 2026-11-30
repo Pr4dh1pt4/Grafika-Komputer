@@ -1,0 +1,28 @@
+# Project Unity dibuat ulang di komputer masing-masing (lihat docs/PANDUAN_SETUP_UNITY.md)
+docs/
+tools/
+tools/
+P11_UnityProject/[Ll]ibrary/
+P11_UnityProject/[Tt]emp/
+P11_UnityProject/[Oo]bj/
+P11_UnityProject/[Bb]uild/
+P11_UnityProject/[Bb]uilds/
+P11_UnityProject/[Ll]ogs/
+P11_UnityProject/[Uu]ser[Ss]ettings/
+P11_UnityProject/*.csproj
+P11_UnityProject/*.sln
+P11_UnityProject/.vs/
+
+# Video hasil rekaman (diunggah ke YouTube/Drive, bukan ke repo)
+*.mp4
+*.mkv
+
+*.blend1
+__pycache__/
+
+# file bantu screenshot
+screenshots/_next_name.txt
+screenshots/_last_shot.txt
+screenshots/_pose.txt
+screenshots/_sumber/
+screenshots/_to_delete/
