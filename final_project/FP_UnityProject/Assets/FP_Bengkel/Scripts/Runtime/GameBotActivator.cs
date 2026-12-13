@@ -56,6 +56,10 @@ namespace FP
         [SerializeField] float pylonLightIdle = 0.6f;
         [SerializeField] float pylonLightActive = 2.2f;
 
+        [Header("Misi part (opsional)")]
+        [Tooltip("Bila diisi, GameBot baru bisa diaktifkan setelah semua part terpasang & kalibrasi berhasil.")]
+        [SerializeField] GameBotMission mission;
+
         static readonly int PulseSpeedId = Shader.PropertyToID("_PulseSpeed");
         static readonly int BandStrengthId = Shader.PropertyToID("_BandStrength");
         static readonly int BoostId = Shader.PropertyToID("_EmissionBoost");
@@ -80,7 +84,23 @@ namespace FP
         public bool IsActive => active;
         public bool IsBusy => busy;
 
-        public override string Prompt => busy ? "Memproses..." : (active ? "Matikan GameBot" : "Aktifkan GameBot");
+        public override string Prompt => busy ? "Memproses..." : (active ? "Matikan GameBot" :
+            (mission != null && !mission.IsComplete ? mission.ConsolePrompt : "Aktifkan GameBot"));
+
+        public void SetMission(GameBotMission m) { mission = m; }
+
+        /// <summary>Dipanggil GameBotMission setelah kalibrasi berhasil.</summary>
+        public void ActivateNow()
+        {
+            if (!busy && !active) StartCoroutine(Activate());
+        }
+
+        /// <summary>Benchmark / screenshot otomatis: lewati misi lalu aktifkan.</summary>
+        public void ForceActivate()
+        {
+            if (mission != null) mission.ForceComplete();
+            ActivateNow();
+        }
 
         public void Configure(Transform buttonTransform, Renderer[] console, AudioSource audio, Renderer[] pylons, Renderer ring,
                               GameObject holo, Renderer holoRenderer, Renderer gameBot, ParticleSystem burst,
@@ -137,6 +157,7 @@ namespace FP
         public override void Interact(PlayerInteractor by)
         {
             if (busy) return;
+            if (!active && mission != null && !mission.IsComplete) { mission.HandleConsole(); return; }
             StartCoroutine(active ? Deactivate() : Activate());
         }
 

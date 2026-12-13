@@ -281,6 +281,7 @@ namespace FP.EditorTools
             // --- tambahan: senter genggam (interaksi ambil + L) dan profil grafis HIGH
             FPExtras.AddFlashlight(player.transform, props, optimization);
             FPSurroundings.Build(env, dayNight);                    // latar sekeliling bengkel (jalan, bangunan, bukit)
+            if (gameBot != null) FPMission.Build(props, player.transform, activator, gameBot);   // misi part + pemindai + kalibrasi
 
             // --- kaca jendela bukan penghalang (occluder) untuk Occlusion Culling: tanah luar tetap terlihat
             foreach (var t in env.GetComponentsInChildren<Transform>(true).Where(t => t.name == "Kaca"))

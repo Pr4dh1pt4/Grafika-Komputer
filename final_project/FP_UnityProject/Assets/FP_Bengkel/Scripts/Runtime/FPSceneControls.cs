@@ -23,6 +23,8 @@ namespace FP
         [SerializeField] FPStatsOverlay stats;
         [SerializeField] GameBotActivator activator;
         PlayerFlashlight flashlight;
+        GameBotMission mission;
+        PartScanner scanner;
 
         public const string HelpText =
             "<b>KONTROL</b>\n" +
@@ -31,6 +33,8 @@ namespace FP
             "V       : kamera orang ketiga / pertama\n" +
             "E       : interaksi (petunjuk muncul di tengah layar)\n" +
             "L       : senter ON / OFF (ambil dulu di rak dekat pintu gudang)\n" +
+            "G       : jatuhkan pemindai part (ambil di meja kerja)\n" +
+            "F7      : [demo] semua part GameBot ditemukan\n" +
             "N       : ganti suasana Siang / Malam\n" +
             "C       : ganti sudut kamera (showcase)\n" +
             "P       : post-processing ON / OFF\n" +
@@ -54,6 +58,8 @@ namespace FP
             P11HUD.SetHelpText(HelpText);
             P11HUD.SetStatusProvider(Status);
             flashlight = FindAnyObjectByType<PlayerFlashlight>();
+            mission = FindAnyObjectByType<GameBotMission>();
+            scanner = FindAnyObjectByType<PartScanner>();
         }
 
         void Update()
@@ -93,6 +99,8 @@ namespace FP
         {
             return "<b>Suasana:</b> " + (dayNight != null ? dayNight.Label : "-") +
                    "\n<b>Grafis:</b> " + (optimization != null ? optimization.Label : "-") +
+                   (mission != null ? "\n<b>Misi:</b> " + mission.StatusLabel : "") +
+                   (scanner != null && scanner.StatusLabel != null ? "\n<b>Pemindai:</b> " + scanner.StatusLabel : "") +
                    (flashlight != null ? "\n<b>Senter:</b> " + flashlight.StatusLabel : "") +
                    "\n<b>GameBot:</b> " + (activator != null && activator.IsActive ? "AKTIF" : "standby") +
                    "\n<b>Post-processing:</b> " + (postProcessingOn ? "ON" : "OFF") +

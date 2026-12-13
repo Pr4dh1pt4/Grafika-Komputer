@@ -84,6 +84,8 @@ Denah (tampak atas, utara = atas):
 | **Shift** / **Space** | Lari / lompat |
 | **E** | Interaksi. Saat melihat objek interaktif, reticle berubah cyan dan nama aksi muncul di tengah layar |
 | **L** | Senter genggam ON/OFF (setelah diambil dari rak dinding dekat pintu gudang) |
+| **G** | Jatuhkan pemindai part (ambil lagi dengan E) |
+| **F7** | [Demo/presentasi] semua part GameBot dianggap ditemukan |
 | **N** | Ganti suasana Siang ↔ Malam (sama dengan panel di dinding) |
 | **C** | Ganti sudut kamera showcase (9 shot, termasuk orbit sinematik dan taman) |
 | **P** | Post-processing ON/OFF (perbandingan) |
@@ -283,7 +285,8 @@ Hologram GameBot di atas konsol.
 - Exposed: Holo Color, Edge Color, Fresnel Power, Base Opacity, Scanline Density/Speed/Strength, Flicker Speed/Strength, Reveal, Reveal Min/Max Y, Edge Width, Noise Scale, Alpha.
 
 ### Shader yang terhubung ke interaksi
-`GameBotActivator` (tombol konsol) menganimasikan parameter shader secara langsung:
+Part GameBot yang harus dicari memakai material `SG_EmissionPulse` (cyan/oranye) agar berdenyut dan terlihat saat disorot senter;
+saat diambil muncul burst partikel. `GameBotActivator` (tombol konsol) menganimasikan parameter shader secara langsung:
 `_PulseSpeed` & `_BandStrength` & `_EmissionBoost` pada pylon/konsol/cincin naik saat aktif, `_Reveal` hologram 0 → 1
 (efek scan dari bawah ke atas), serta `_EmissionColor` GameBot (mata redup → menyala). Nilai diubah pada salinan material per renderer
 sehingga aset material tidak ikut berubah.
@@ -318,6 +321,9 @@ Tekstur partikel (`T_VFX_*`) dibuat sendiri.
 | 5 | **Buka/tutup pintu** (gudang & **halaman belakang**) | Pintu gudang (barat), pintu belakang (timur) | Pintu berputar pada engsel; pintu belakang membuka ke luar menuju halaman |
 | 6 | **Info objek** | GameBot, pylon, tool chest, monitor, papan halaman | Panel info (asal aset, material, LOD) |
 | 7 | **Ambil & nyalakan senter** | Rak senter di dinding barat (dekat pintu gudang), lalu tombol **L** | Senter di rak hilang dan muncul di tangan avatar, bunyi klik, cahaya berkedip singkat lalu menyala, status "Senter" di HUD. Spot light Realtime selalu mengarah ke titik yang dilihat kamera (orang ketiga maupun pertama), sehingga gudang yang gelap bisa diterangi. Bayangan senter mati di profil SESUDAH optimasi |
+| 8 | **Misi: cari 3 part GameBot** | Sel Baterai (pojok gudang yang gelap), Modul Sensor (rongsokan halaman), Servo Aktuator (tumpukan ban halaman) | Part berdenyut (Shader Graph SG_EmissionPulse), E = ambil: burst partikel + bunyi + pesan "(n/4)". Chip AI sudah terpasang sejak awal. Status misi di HUD kanan atas |
+| 9 | **Pemindai part** | Meja kerja A (meja perkakas) | Dipegang tangan kiri avatar. Bunyi bip makin cepat & tinggi saat mendekati part, LED hijau → merah, sinyal di HUD. **G** = jatuhkan, E = ambil lagi |
+| 10 | **Pasang part & kalibrasi** | Konsol aktivasi | Konsol terkunci sampai 4/4 part. E = part muncul satu per satu di badan GameBot (burst percikan). Lalu mini-game kalibrasi: tekan E saat jarum di zona hijau 3× (zona makin sempit, jarum makin cepat); meleset = percikan listrik & progres turun. Berhasil → GameBot menyala (alur aktivasi lama) dan **melambaikan tangan** |
 
 **Player & kamera.** Player adalah avatar teknisi (baju kerja, rompi reflektif, helm proyek; senter genggam bisa diambil di rak dekat pintu gudang) yang disusun dari
 primitive dan dianimasikan secara prosedural (`PlayerAvatar`: kaki & lengan berayun mengikuti kecepatan). Kamera default **orang ketiga**

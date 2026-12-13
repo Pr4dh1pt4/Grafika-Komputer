@@ -101,7 +101,7 @@ namespace FP
                 // GameBot diaktifkan hanya di Malam agar Siang memperlihatkan kondisi awal
                 if (night && activator != null && !activator.IsActive && !activator.IsBusy)
                 {
-                    activator.Interact(null);
+                    activator.ForceActivate();
                     while (activator.IsBusy) yield return null;
                 }
                 // tampilan player third-person (avatar terlihat) dari titik spawn dan dekat GameBot
@@ -147,7 +147,7 @@ namespace FP
             }
             if (forceGameBotActive && activator != null && !activator.IsActive && !activator.IsBusy)
             {
-                activator.Interact(null);
+                activator.ForceActivate();
                 while (activator.IsBusy) yield return null;
             }
             int previousShot = director != null ? director.CurrentIndex : -1;
