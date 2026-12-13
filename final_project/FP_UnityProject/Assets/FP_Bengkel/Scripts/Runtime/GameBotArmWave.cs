@@ -3,20 +3,21 @@ using UnityEngine;
 namespace FP
 {
     /// <summary>
-    /// Lengan GameBot (dipisah dari mesh FBX oleh editor FPMission): saat GameBot AKTIF, lengan kanan terangkat dan
-    /// melambai beberapa kali lalu istirahat; lengan kiri berayun pelan. Saat standby kedua lengan turun.
+    /// Lengan GameBot (dipisah dari mesh FBX oleh editor FPMission): saat GameBot AKTIF, lengan kanan terangkat KE DEPAN
+    /// (tidak ke samping, agar tidak menutupi/terlihat mengangkat badan) lalu melambai kiri-kanan beberapa kali dan istirahat; lengan kiri berayun pelan. Saat standby kedua lengan turun.
     /// Lengan bukan objek statis, jadi lightmap badan disalin tiap frame agar pencahayaannya sama dengan badan.
     /// </summary>
     public class GameBotArmWave : MonoBehaviour
     {
         [SerializeField] Transform waveArm;      // lengan kanan robot
         [SerializeField] Transform otherArm;
-        [SerializeField] float waveSign = 1f;    // arah rotasi (sumbu Z lokal) agar lengan terangkat ke luar
+        [SerializeField] float waveSign = 1f;    // arah ayunan kiri-kanan (sumbu Z lokal)
         [SerializeField] Renderer body;
         [SerializeField] Renderer[] armRenderers = new Renderer[0];
         [SerializeField] GameBotActivator activator;
 
-        [SerializeField] float raiseAngle = 135f, waveAmplitude = 22f, waveSpeed = 7f;
+        // sumbu lokal mesh GameBot: Y ke atas, +Z = depan (visor). Rotasi -X mengangkat lengan ke depan.
+        [SerializeField] float forwardLift = 95f, swayAmplitude = 16f, swaySpeed = 6f;
         [SerializeField] float waveDuration = 3.2f, restDuration = 3.5f;
 
         float raise, cycleStart;
@@ -49,8 +50,10 @@ namespace FP
 
             if (waveArm != null)
             {
-                float angle = eased * raiseAngle + eased * Mathf.Sin(Time.time * waveSpeed) * waveAmplitude;
-                waveArm.localRotation = Quaternion.Euler(0f, 0f, waveSign * angle);
+                float lift = eased * forwardLift;
+                float sway = eased * Mathf.Sin(Time.time * swaySpeed) * swayAmplitude;
+                // Euler: Z (ayun kiri-kanan) diterapkan dulu, lalu X (angkat ke depan)
+                waveArm.localRotation = Quaternion.Euler(-lift, 0f, waveSign * sway);
             }
             if (otherArm != null)
             {
