@@ -45,3 +45,11 @@ __pycache__/
 
 # screenshot otomatis mentah (-fpshots); yang dipakai README disalin ke screenshots/
 screenshots/auto/
+
+# ===== catatan internal kelompok (tidak perlu di repo) =====
+docs/PANDUAN_VIDEO_DEMO.md
+docs/CHECKLIST_PENGUMPULAN.md
+screenshots/README.md
+
+# pengaturan editor pribadi
+FP_UnityProject/.vscode/

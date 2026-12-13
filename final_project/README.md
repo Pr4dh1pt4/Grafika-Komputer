@@ -521,7 +521,7 @@ Screenshot Profiler & Stats (diambil manual di Editor / build Development): `scr
 ```
 final_project/
 ├── README.md                     dokumen ini
-├── docs/                         panduan setup, Shader Graph, profiling, video, checklist
+├── docs/                         panduan setup, Shader Graph, profiling
 ├── FP_UnityProject/              project Unity (buka folder ini)
 │   └── Assets/
 │       ├── FP_Bengkel/
@@ -533,8 +533,8 @@ final_project/
 │       │   └── Scripts/Runtime + Scripts/Editor (menu "Final Project")
 │       └── P11_Bengkel/          aset & script Praktikum 11 yang dipakai ulang
 ├── blender/                      script model, FP_Props.blend, render pratinjau
-├── tools/                        generator tekstur & Shader Graph, fp_garden_assets.py (aset taman)
-├── source_assets/polyhaven/      aset taman mentah (glTF + tekstur 1K)
+├── tools/                        generator tekstur & Shader Graph, fp_garden_assets.py (unduh & olah aset Poly Haven)
+├── source_assets/polyhaven/      aset Poly Haven mentah (glTF + tekstur 1K) sebelum dikonversi ke Assets/
 ├── screenshots/                  screenshot laporan + FP_benchmark.csv (auto/ = hasil -fpshots, tidak di-commit)
 └── Build/                        hasil build & log (tidak di-commit)
 ```
