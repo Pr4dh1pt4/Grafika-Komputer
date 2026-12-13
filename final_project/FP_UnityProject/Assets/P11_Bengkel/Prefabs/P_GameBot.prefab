@@ -1,0 +1,138 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &1643274869145928346
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 230800782607297905}
+  - component: {fileID: 2573394060315496317}
+  - component: {fileID: 7843927107334851050}
+  m_Layer: 0
+  m_Name: P_GameBot
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 87
+  m_IsActive: 1
+--- !u!4 &230800782607297905
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1643274869145928346}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 1780069202955743034}
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!65 &2573394060315496317
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1643274869145928346}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 1.4399998, y: 2.5, z: 0.68999994}
+  m_Center: {x: 0, y: 1.25, z: 0}
+--- !u!114 &7843927107334851050
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1643274869145928346}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dabd45a7ebe459245b96a0b9a2b095fb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::P11.InfoPoint
+  displayName: GameBot Red Edition
+  title: GameBot Red Edition
+  body: "<b>Asal:</b> model buatan Kelompok Murid Bapak (Blender, Praktikum 9-10)\n<b>Ukuran:</b> 1.44 x 2.50 x 0.69 m (lebar x tinggi x tebal)\n<b>Geometri:</b> 2.170 vertex, 20 primitive digabung, 82 UV island\n<b>Material:</b> URP Lit, 1 material\n - Base Color (sRGB)\n - Metallic + Smoothness (dikemas dari Roughness, Non-Color)\n - Normal Map (OpenGL)\n - Emission: mata cyan & indikator oranye"
+--- !u!1001 &2251424876922882257
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 230800782607297905}
+    m_Modifications:
+    - target: {fileID: -8679921383154817045, guid: db624e3b3a2922b4d86ead9807fa97f1, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0.000000029802322
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: db624e3b3a2922b4d86ead9807fa97f1, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: db624e3b3a2922b4d86ead9807fa97f1, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -0.019999996
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: db624e3b3a2922b4d86ead9807fa97f1, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: db624e3b3a2922b4d86ead9807fa97f1, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: db624e3b3a2922b4d86ead9807fa97f1, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: db624e3b3a2922b4d86ead9807fa97f1, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: db624e3b3a2922b4d86ead9807fa97f1, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: db624e3b3a2922b4d86ead9807fa97f1, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: db624e3b3a2922b4d86ead9807fa97f1, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: db624e3b3a2922b4d86ead9807fa97f1, type: 3}
+      propertyPath: m_Name
+      value: GameBot
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: db624e3b3a2922b4d86ead9807fa97f1, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 87
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: db624e3b3a2922b4d86ead9807fa97f1, type: 3}
+--- !u!4 &1780069202955743034 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: db624e3b3a2922b4d86ead9807fa97f1, type: 3}
+  m_PrefabInstance: {fileID: 2251424876922882257}
+  m_PrefabAsset: {fileID: 0}

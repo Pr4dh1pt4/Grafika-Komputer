@@ -1,0 +1,47 @@
+# ===== Unity: folder yang dibuat ulang otomatis (JANGAN di-commit) =====
+FP_UnityProject/[Ll]ibrary/
+FP_UnityProject/[Tt]emp/
+FP_UnityProject/[Ll]ogs/
+FP_UnityProject/[Oo]bj/
+FP_UnityProject/[Uu]ser[Ss]ettings/
+FP_UnityProject/[Bb]uild/
+FP_UnityProject/[Bb]uilds/
+FP_UnityProject/[Mm]emoryCaptures/
+FP_UnityProject/[Rr]ecordings/
+FP_UnityProject/.vs/
+FP_UnityProject/.idea/
+FP_UnityProject/*.csproj
+FP_UnityProject/*.sln
+FP_UnityProject/*.slnx
+FP_UnityProject/*.suo
+FP_UnityProject/*.user
+FP_UnityProject/*.pidb
+FP_UnityProject/*.booproj
+FP_UnityProject/*.svd
+FP_UnityProject/*.pdb
+FP_UnityProject/*.mdb
+FP_UnityProject/*.opendb
+FP_UnityProject/*.VC.db
+FP_UnityProject/.vsconfig
+FP_UnityProject/sysinfo.txt
+FP_UnityProject/crashlytics-build.properties
+
+# hasil build (diunggah ke Google Drive / GitHub Releases, bukan ke repo)
+Build/
+*.zip
+*.apk
+
+# video & data profiler (ukuran besar)
+*.mp4
+*.mkv
+*.mov
+*.data
+*.raw
+
+# Blender backup
+*.blend1
+*.blend2
+__pycache__/
+
+# screenshot otomatis mentah (-fpshots); yang dipakai README disalin ke screenshots/
+screenshots/auto/

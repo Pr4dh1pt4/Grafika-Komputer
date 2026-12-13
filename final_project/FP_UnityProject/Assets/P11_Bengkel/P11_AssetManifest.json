@@ -1,0 +1,629 @@
+{
+  "version": 1,
+  "models": [
+    {
+      "name": "GameBot",
+      "fbx": "Art/Models/GameBot.fbx",
+      "origin": "Model buatan kelompok (Praktikum 9-10)",
+      "source": "praktikum10/P10_Kelompok Murid Bapak_GameBot.blend",
+      "author": "Kelompok Murid Bapak",
+      "license": "Milik kelompok",
+      "size": [
+        1.44,
+        2.5,
+        0.69
+      ],
+      "warnings": [],
+      "materials": [
+        {
+          "name": "GameBot_PBR",
+          "baseMap": "Art/Textures/GameBot/gamebot_basecolor_red.png",
+          "baseColor": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "msMap": "Art/Textures/GameBot/gamebot_MS.png",
+          "occlusionMap": "",
+          "normalMap": "Art/Textures/GameBot/gamebot_normal.png",
+          "emissionMap": "Art/Textures/GameBot/gamebot_emission.png",
+          "emissionColor": [
+            1,
+            1,
+            1
+          ],
+          "emissionIntensity": 2.0,
+          "metallic": 0.0,
+          "smoothness": 1.0,
+          "transparent": false,
+          "alpha": 1.0
+        }
+      ]
+    },
+    {
+      "name": "MetalToolChest",
+      "fbx": "Art/Models/MetalToolChest.fbx",
+      "origin": "Aset eksternal (Poly Haven)",
+      "source": "https://polyhaven.com/a/metal_tool_chest",
+      "author": "John Hutcheson",
+      "license": "CC0",
+      "size": [
+        0.6854,
+        0.6518,
+        0.4072
+      ],
+      "warnings": [],
+      "materials": [
+        {
+          "name": "metal_tool_chest",
+          "baseMap": "Art/Textures/MetalToolChest/metal_tool_chest_diff_1k.jpg",
+          "baseColor": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "msMap": "Art/Textures/MetalToolChest/metal_tool_chest_MS.png",
+          "occlusionMap": "Art/Textures/MetalToolChest/metal_tool_chest_AO.png",
+          "normalMap": "Art/Textures/MetalToolChest/metal_tool_chest_nor_gl_1k.jpg",
+          "emissionMap": "",
+          "emissionColor": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "emissionIntensity": 0.0,
+          "metallic": 1.0,
+          "smoothness": 1.0,
+          "transparent": false,
+          "alpha": 1.0
+        }
+      ]
+    },
+    {
+      "name": "WoodenCrate",
+      "fbx": "Art/Models/WoodenCrate.fbx",
+      "origin": "Aset eksternal (Poly Haven)",
+      "source": "https://polyhaven.com/a/wooden_crate_01",
+      "author": "James Ray Cock",
+      "license": "CC0",
+      "size": [
+        0.8253,
+        0.3496,
+        0.409
+      ],
+      "warnings": [],
+      "materials": [
+        {
+          "name": "wooden_crate_01",
+          "baseMap": "Art/Textures/WoodenCrate/wooden_crate_01_diff_1k.jpg",
+          "baseColor": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "msMap": "Art/Textures/WoodenCrate/wooden_crate_01_MS.png",
+          "occlusionMap": "Art/Textures/WoodenCrate/wooden_crate_01_AO.png",
+          "normalMap": "Art/Textures/WoodenCrate/wooden_crate_01_nor_gl_1k.jpg",
+          "emissionMap": "",
+          "emissionColor": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "emissionIntensity": 0.0,
+          "metallic": 1.0,
+          "smoothness": 1.0,
+          "transparent": false,
+          "alpha": 1.0
+        }
+      ]
+    },
+    {
+      "name": "HangingLamp",
+      "fbx": "Art/Models/HangingLamp.fbx",
+      "origin": "Aset eksternal (Poly Haven)",
+      "source": "https://polyhaven.com/a/hanging_industrial_lamp",
+      "author": "Kuutti Siitonen",
+      "license": "CC0",
+      "size": [
+        0.5496,
+        1.3554,
+        0.5496
+      ],
+      "warnings": [],
+      "materials": [
+        {
+          "name": "hanging_industrial_lamp",
+          "baseMap": "Art/Textures/HangingLamp/hanging_industrial_lamp_diff_1k.jpg",
+          "baseColor": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "msMap": "Art/Textures/HangingLamp/hanging_industrial_lamp_MS.png",
+          "occlusionMap": "Art/Textures/HangingLamp/hanging_industrial_lamp_AO.png",
+          "normalMap": "Art/Textures/HangingLamp/hanging_industrial_lamp_nor_gl_1k.jpg",
+          "emissionMap": "Art/Textures/HangingLamp/hanging_industrial_lamp_emissive_1k.jpg",
+          "emissionColor": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "emissionIntensity": 24.999998092651367,
+          "metallic": 1.0,
+          "smoothness": 1.0,
+          "transparent": false,
+          "alpha": 1.0
+        },
+        {
+          "name": "hanging_industrial_lamp_glass",
+          "baseMap": "",
+          "baseColor": [
+            0.800000011920929,
+            0.800000011920929,
+            0.800000011920929,
+            1.0
+          ],
+          "msMap": "",
+          "occlusionMap": "",
+          "normalMap": "Art/Textures/HangingLamp/hanging_industrial_lamp_glass_nor_gl_1k.jpg",
+          "emissionMap": "",
+          "emissionColor": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "emissionIntensity": 0.0,
+          "metallic": 0.0,
+          "smoothness": 0.8999999985098839,
+          "transparent": true,
+          "alpha": 0.18
+        }
+      ]
+    },
+    {
+      "name": "Barrel",
+      "fbx": "Art/Models/Barrel.fbx",
+      "origin": "Aset eksternal (Poly Haven)",
+      "source": "https://polyhaven.com/a/barrel_03",
+      "author": "Serhii Khromov",
+      "license": "CC0",
+      "size": [
+        0.6339,
+        0.9305,
+        0.6386
+      ],
+      "warnings": [],
+      "materials": [
+        {
+          "name": "barrel_03",
+          "baseMap": "Art/Textures/Barrel/barrel_03_diff_1k.jpg",
+          "baseColor": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "msMap": "Art/Textures/Barrel/barrel_03_MS.png",
+          "occlusionMap": "Art/Textures/Barrel/barrel_03_AO.png",
+          "normalMap": "Art/Textures/Barrel/barrel_03_nor_gl_1k.jpg",
+          "emissionMap": "",
+          "emissionColor": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "emissionIntensity": 0.0,
+          "metallic": 1.0,
+          "smoothness": 1.0,
+          "transparent": false,
+          "alpha": 1.0
+        }
+      ]
+    },
+    {
+      "name": "MetalStool",
+      "fbx": "Art/Models/MetalStool.fbx",
+      "origin": "Aset eksternal (Poly Haven)",
+      "source": "https://polyhaven.com/a/metal_stool_01",
+      "author": "Ulan Cabanilla",
+      "license": "CC0",
+      "size": [
+        0.352,
+        0.8828,
+        0.3546
+      ],
+      "warnings": [],
+      "materials": [
+        {
+          "name": "metal_stool_01",
+          "baseMap": "Art/Textures/MetalStool/metal_stool_01_diff_1k.jpg",
+          "baseColor": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "msMap": "Art/Textures/MetalStool/metal_stool_01_MS.png",
+          "occlusionMap": "Art/Textures/MetalStool/metal_stool_01_AO.png",
+          "normalMap": "Art/Textures/MetalStool/metal_stool_01_nor_gl_1k.jpg",
+          "emissionMap": "",
+          "emissionColor": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "emissionIntensity": 0.0,
+          "metallic": 1.0,
+          "smoothness": 1.0,
+          "transparent": false,
+          "alpha": 1.0
+        }
+      ]
+    },
+    {
+      "name": "TamanBangku",
+      "fbx": "Art/Models/TamanBangku.fbx",
+      "origin": "Aset eksternal (Poly Haven)",
+      "source": "https://polyhaven.com/a/painted_wooden_bench",
+      "author": "Poly Haven",
+      "license": "CC0",
+      "size": [
+        1.1649,
+        0.8893,
+        0.4965
+      ],
+      "warnings": [],
+      "materials": [
+        {
+          "name": "painted_wooden_bench",
+          "baseMap": "Art/Textures/TamanBangku/painted_wooden_bench_diff_1k.jpg",
+          "baseColor": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "msMap": "Art/Textures/TamanBangku/painted_wooden_bench_MS.png",
+          "occlusionMap": "Art/Textures/TamanBangku/painted_wooden_bench_AO.png",
+          "normalMap": "Art/Textures/TamanBangku/painted_wooden_bench_nor_gl_1k.jpg",
+          "emissionMap": "",
+          "emissionColor": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "emissionIntensity": 0.0,
+          "metallic": 1.0,
+          "smoothness": 1.0,
+          "transparent": false,
+          "alpha": 1.0
+        }
+      ]
+    },
+    {
+      "name": "TamanKotakTanaman1",
+      "fbx": "Art/Models/TamanKotakTanaman1.fbx",
+      "origin": "Aset eksternal (Poly Haven)",
+      "source": "https://polyhaven.com/a/planter_box_01",
+      "author": "Poly Haven",
+      "license": "CC0",
+      "size": [
+        0.9126,
+        0.425,
+        0.4137
+      ],
+      "warnings": [],
+      "materials": [
+        {
+          "name": "planter_box_01",
+          "baseMap": "Art/Textures/TamanKotakTanaman1/planter_box_01_diff_1k.jpg",
+          "baseColor": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "msMap": "Art/Textures/TamanKotakTanaman1/planter_box_01_MS.png",
+          "occlusionMap": "Art/Textures/TamanKotakTanaman1/planter_box_01_AO.png",
+          "normalMap": "Art/Textures/TamanKotakTanaman1/planter_box_01_nor_gl_1k.jpg",
+          "emissionMap": "",
+          "emissionColor": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "emissionIntensity": 0.0,
+          "metallic": 1.0,
+          "smoothness": 1.0,
+          "transparent": false,
+          "alpha": 1.0
+        }
+      ]
+    },
+    {
+      "name": "TamanKotakTanaman2",
+      "fbx": "Art/Models/TamanKotakTanaman2.fbx",
+      "origin": "Aset eksternal (Poly Haven)",
+      "source": "https://polyhaven.com/a/planter_box_02",
+      "author": "Poly Haven",
+      "license": "CC0",
+      "size": [
+        1.2516,
+        0.4534,
+        0.4672
+      ],
+      "warnings": [],
+      "materials": [
+        {
+          "name": "planter_box_02",
+          "baseMap": "Art/Textures/TamanKotakTanaman2/planter_box_02_diff_1k.jpg",
+          "baseColor": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "msMap": "Art/Textures/TamanKotakTanaman2/planter_box_02_MS.png",
+          "occlusionMap": "Art/Textures/TamanKotakTanaman2/planter_box_02_AO.png",
+          "normalMap": "Art/Textures/TamanKotakTanaman2/planter_box_02_nor_gl_1k.jpg",
+          "emissionMap": "",
+          "emissionColor": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "emissionIntensity": 0.0,
+          "metallic": 1.0,
+          "smoothness": 1.0,
+          "transparent": false,
+          "alpha": 1.0
+        }
+      ]
+    },
+    {
+      "name": "TamanKotakTanaman3",
+      "fbx": "Art/Models/TamanKotakTanaman3.fbx",
+      "origin": "Aset eksternal (Poly Haven)",
+      "source": "https://polyhaven.com/a/planter_box_03",
+      "author": "Poly Haven",
+      "license": "CC0",
+      "size": [
+        0.9143,
+        0.8551,
+        0.6555
+      ],
+      "warnings": [],
+      "materials": [
+        {
+          "name": "planter_box_03",
+          "baseMap": "Art/Textures/TamanKotakTanaman3/planter_box_03_diff_1k.jpg",
+          "baseColor": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "msMap": "Art/Textures/TamanKotakTanaman3/planter_box_03_MS.png",
+          "occlusionMap": "Art/Textures/TamanKotakTanaman3/planter_box_03_AO.png",
+          "normalMap": "Art/Textures/TamanKotakTanaman3/planter_box_03_nor_gl_1k.jpg",
+          "emissionMap": "",
+          "emissionColor": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "emissionIntensity": 0.0,
+          "metallic": 1.0,
+          "smoothness": 1.0,
+          "transparent": false,
+          "alpha": 1.0
+        }
+      ]
+    },
+    {
+      "name": "TamanPotTanaman",
+      "fbx": "Art/Models/TamanPotTanaman.fbx",
+      "origin": "Aset eksternal (Poly Haven)",
+      "source": "https://polyhaven.com/a/potted_plant_04",
+      "author": "Poly Haven",
+      "license": "CC0",
+      "size": [
+        0.1679,
+        0.2675,
+        0.1848
+      ],
+      "warnings": [],
+      "materials": [
+        {
+          "name": "potted_plant_04",
+          "baseMap": "Art/Textures/TamanPotTanaman/potted_plant_04_diff_1k.jpg",
+          "baseColor": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "msMap": "Art/Textures/TamanPotTanaman/potted_plant_04_MS.png",
+          "occlusionMap": "Art/Textures/TamanPotTanaman/potted_plant_04_AO.png",
+          "normalMap": "Art/Textures/TamanPotTanaman/potted_plant_04_nor_gl_1k.jpg",
+          "emissionMap": "",
+          "emissionColor": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "emissionIntensity": 0.0,
+          "metallic": 1.0,
+          "smoothness": 1.0,
+          "transparent": false,
+          "alpha": 1.0
+        }
+      ]
+    },
+    {
+      "name": "TamanBatu",
+      "fbx": "Art/Models/TamanBatu.fbx",
+      "origin": "Aset eksternal (Poly Haven)",
+      "source": "https://polyhaven.com/a/boulder_01",
+      "author": "Poly Haven",
+      "license": "CC0",
+      "size": [
+        1.2721,
+        1.0038,
+        1.8303
+      ],
+      "warnings": [],
+      "materials": [
+        {
+          "name": "boulder_01",
+          "baseMap": "Art/Textures/TamanBatu/boulder_01_diff_1k.jpg",
+          "baseColor": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "msMap": "Art/Textures/TamanBatu/boulder_01_MS.png",
+          "occlusionMap": "Art/Textures/TamanBatu/boulder_01_AO.png",
+          "normalMap": "Art/Textures/TamanBatu/boulder_01_nor_gl_1k.jpg",
+          "emissionMap": "",
+          "emissionColor": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "emissionIntensity": 0.0,
+          "metallic": 1.0,
+          "smoothness": 1.0,
+          "transparent": false,
+          "alpha": 1.0
+        }
+      ]
+    },
+    {
+      "name": "TamanKurcaci",
+      "fbx": "Art/Models/TamanKurcaci.fbx",
+      "origin": "Aset eksternal (Poly Haven)",
+      "source": "https://polyhaven.com/a/garden_gnome",
+      "author": "Poly Haven",
+      "license": "CC0",
+      "size": [
+        0.2579,
+        0.5991,
+        0.2097
+      ],
+      "warnings": [],
+      "materials": [
+        {
+          "name": "garden_gnome_01",
+          "baseMap": "Art/Textures/TamanKurcaci/garden_gnome_diff_1k.jpg",
+          "baseColor": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "msMap": "Art/Textures/TamanKurcaci/garden_gnome_01_MS.png",
+          "occlusionMap": "Art/Textures/TamanKurcaci/garden_gnome_01_AO.png",
+          "normalMap": "Art/Textures/TamanKurcaci/garden_gnome_nor_gl_1k.jpg",
+          "emissionMap": "",
+          "emissionColor": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "emissionIntensity": 0.0,
+          "metallic": 1.0,
+          "smoothness": 1.0,
+          "transparent": false,
+          "alpha": 1.0
+        }
+      ]
+    }
+  ],
+  "surfaces": [
+    {
+      "name": "garage_floor",
+      "description": "Batu / beton lantai",
+      "textureSizeMeters": 1.886,
+      "source": "https://polyhaven.com/a/garage_floor",
+      "license": "CC0",
+      "baseMap": "Art/Textures/Surfaces/garage_floor/garage_floor_diff_1k.jpg",
+      "msMap": "Art/Textures/Surfaces/garage_floor/garage_floor_MS.png",
+      "occlusionMap": "Art/Textures/Surfaces/garage_floor/garage_floor_AO.png",
+      "normalMap": "Art/Textures/Surfaces/garage_floor/garage_floor_nor_gl_1k.jpg",
+      "avgRoughness": 0.636,
+      "avgMetallic": 0.004
+    },
+    {
+      "name": "factory_brick",
+      "description": "Batu bata dinding",
+      "textureSizeMeters": 1.5,
+      "source": "https://polyhaven.com/a/factory_brick",
+      "license": "CC0",
+      "baseMap": "Art/Textures/Surfaces/factory_brick/factory_brick_diff_1k.jpg",
+      "msMap": "Art/Textures/Surfaces/factory_brick/factory_brick_MS.png",
+      "occlusionMap": "Art/Textures/Surfaces/factory_brick/factory_brick_AO.png",
+      "normalMap": "Art/Textures/Surfaces/factory_brick/factory_brick_nor_gl_1k.jpg",
+      "avgRoughness": 0.821,
+      "avgMetallic": 0.012
+    },
+    {
+      "name": "wood_table_001",
+      "description": "Kayu meja kerja",
+      "textureSizeMeters": 1.5,
+      "source": "https://polyhaven.com/a/wood_table_001",
+      "license": "CC0",
+      "baseMap": "Art/Textures/Surfaces/wood_table_001/wood_table_001_diff_1k.jpg",
+      "msMap": "Art/Textures/Surfaces/wood_table_001/wood_table_001_MS.png",
+      "occlusionMap": "Art/Textures/Surfaces/wood_table_001/wood_table_001_AO.png",
+      "normalMap": "Art/Textures/Surfaces/wood_table_001/wood_table_001_nor_gl_1k.jpg",
+      "avgRoughness": 0.253,
+      "avgMetallic": 0.012
+    },
+    {
+      "name": "metal_plate",
+      "description": "Pelat logam pintu & rak",
+      "textureSizeMeters": 0.5,
+      "source": "https://polyhaven.com/a/metal_plate",
+      "license": "CC0",
+      "baseMap": "Art/Textures/Surfaces/metal_plate/metal_plate_diff_1k.jpg",
+      "msMap": "Art/Textures/Surfaces/metal_plate/metal_plate_MS.png",
+      "occlusionMap": "Art/Textures/Surfaces/metal_plate/metal_plate_AO.png",
+      "normalMap": "Art/Textures/Surfaces/metal_plate/metal_plate_nor_gl_1k.jpg",
+      "avgRoughness": 0.589,
+      "avgMetallic": 0.386
+    },
+    {
+      "name": "grass_ground",
+      "description": "Rumput taman",
+      "textureSizeMeters": 2.51,
+      "source": "https://polyhaven.com/a/grass_ground",
+      "license": "CC0",
+      "baseMap": "Art/Textures/Surfaces/grass_ground/grass_ground_diff_1k.jpg",
+      "msMap": "Art/Textures/Surfaces/grass_ground/grass_ground_MS.png",
+      "occlusionMap": "Art/Textures/Surfaces/grass_ground/grass_ground_AO.png",
+      "normalMap": "Art/Textures/Surfaces/grass_ground/grass_ground_nor_gl_1k.jpg",
+      "avgRoughness": 0.937,
+      "avgMetallic": 0.007
+    },
+    {
+      "name": "stone_pathway",
+      "description": "Jalan setapak batu",
+      "textureSizeMeters": 2.0,
+      "source": "https://polyhaven.com/a/stone_pathway",
+      "license": "CC0",
+      "baseMap": "Art/Textures/Surfaces/stone_pathway/stone_pathway_diff_1k.jpg",
+      "msMap": "Art/Textures/Surfaces/stone_pathway/stone_pathway_MS.png",
+      "occlusionMap": "Art/Textures/Surfaces/stone_pathway/stone_pathway_AO.png",
+      "normalMap": "Art/Textures/Surfaces/stone_pathway/stone_pathway_nor_gl_1k.jpg",
+      "avgRoughness": 0.789,
+      "avgMetallic": 0.003
+    }
+  ]
+}
