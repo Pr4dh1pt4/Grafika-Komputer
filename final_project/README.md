@@ -35,7 +35,11 @@ Pembagian mengikuti peran di Praktikum 11. Sesuaikan bila berbeda.
 | Particle system (debu, berkas cahaya, percikan pylon, burst aktivasi, kilau hologram) | ○ | ● |
 | Post-processing, sudut kamera showcase | | ● |
 | Optimasi, benchmark, Profiler & Stats | ● | ● |
-| Taman & latar luar, pintu taman (aset Poly Haven + pohon, pagar, lampu taman buatan sendiri) | ● | ○ |
+| Latar luar versi awal (taman, pintu taman, pohon stilasi, lampu taman) | ● | |
+| Halaman belakang (tembok, gerbang geser, barang bekas) & latar sekeliling kawasan industri | | ● |
+| Senter genggam, misi cari part, pemindai, pasang part & mini-game kalibrasi, GameBot melambai | | ● |
+| Lampu malam tambahan (plafon TL, lampu gudang) & saklarnya | ● | |
+| Profil grafis HIGH & pemilihan profil otomatis dari GPU | | ● |
 | Avatar player & kamera orang ketiga | ○ | ● |
 | Video demo, README, screenshot | ○ | ● |
 
@@ -87,7 +91,7 @@ Denah (tampak atas, utara = atas):
 | **G** | Jatuhkan pemindai part (ambil lagi dengan E) |
 | **F7** | [Demo/presentasi] semua part GameBot dianggap ditemukan |
 | **N** | Ganti suasana Siang ↔ Malam (sama dengan panel di dinding) |
-| **C** | Ganti sudut kamera showcase (9 shot, termasuk orbit sinematik dan taman) |
+| **C** | Ganti sudut kamera showcase (9 shot, termasuk orbit sinematik dan halaman belakang) |
 | **P** | Post-processing ON/OFF (perbandingan) |
 | **O** | Profil grafis **SEBELUM → SESUDAH optimasi → HIGH** (profil awal dipilih otomatis dari GPU) |
 | **B** | Benchmark 10 detik pada kondisi standar, hasil ke CSV + screenshot |
@@ -106,8 +110,11 @@ Panel kontrol selalu terlihat di kiri atas. Status suasana, mode optimasi, dan k
 2. Jalankan `GameBotLab/GameBotLab.exe`. Aplikasi terbuka fullscreen 1920×1080 dengan mode **sesudah optimasi**.
 
 ### b. Mode otomatis build (untuk dokumentasi & pengukuran)
-- `GameBotLab.exe -fpautobench 3` → benchmark 3× SEBELUM dan 3× SESUDAH optimasi, hasil ke `FP_benchmark.csv` di samping `.exe`, lalu keluar.
-- `GameBotLab.exe -fpshots <folder>` → screenshot semua sudut kamera + tampilan player, Siang & Malam, lalu keluar.
+- `GameBotLab.exe -fpautobench 3` → benchmark 3× SEBELUM, 3× SESUDAH optimasi, dan 3× HIGH, hasil ke `FP_benchmark.csv` di samping `.exe`, lalu keluar.
+- `GameBotLab.exe -fpshots <folder>` → screenshot semua sudut kamera + tampilan player (spawn, GameBot, halaman, gudang), Siang & Malam, lalu keluar.
+- `GameBotLab.exe -fpfeatures <folder>` → menjalankan alur fitur secara otomatis lalu memotretnya: pemindai di halaman, gudang gelap
+  tanpa/dengan senter, part terpasang, mini-game kalibrasi, GameBot melambai, dan latar sekeliling dari udara. Dijalankan terpisah dari
+  `-fpshots` karena misi harus dimulai dari kondisi awal.
 
 ### c. Membuka project di Unity
 1. Clone repository, lalu buka folder `final_project/FP_UnityProject` lewat Unity Hub dengan **Unity 6000.6.11f1**.
@@ -185,12 +192,15 @@ Aset Poly Haven diunduh & dikonversi dengan [`tools/fp_garden_assets.py`](tools/
 Agar tetap ringan, tanah latar, pohon latar, dan barang bekas **tidak masuk lightmap** (diterangi light probe & ambient), pohon latar **tidak memberi bayangan**.
 Halaman diberi Light Probe Group sendiri untuk player saat di luar.
 
-> Screenshot di bawah masih versi taman; ambil ulang setelah halaman belakang selesai (**isi**).
-
 | Siang | Malam |
 |---|---|
-| ![Taman siang](screenshots/taman_siang.png) | ![Taman malam](screenshots/taman_malam.png) |
-| ![Player di taman, siang](screenshots/taman_player_siang.png) | ![Player di taman, malam](screenshots/taman_player_malam.png) |
+| ![Halaman belakang, siang](screenshots/halaman_siang.png) | ![Halaman belakang, malam](screenshots/halaman_malam.png) |
+| ![Player di halaman, siang](screenshots/halaman_player_siang.png) | ![Player di halaman, malam](screenshots/halaman_player_malam.png) |
+
+Baris atas = Shot 8 (halaman servis & fasad timur bengkel): tembok bata dengan pilar beton, marka kuning area servis,
+drum & rak suku cadang bekas di kiri, tumpukan ban di kanan, lampu halaman yang menyala hanya saat Malam.
+Di balik tembok tampak bangunan tetangga (Toko Suku Cadang) dari latar sekeliling. Baris bawah = player di depan pintu belakang,
+menghadap gerbang geser di sisi selatan.
 
 ### Latar sekeliling (kawasan industri)
 
@@ -208,6 +218,13 @@ Agar bengkel tidak tampak berdiri di lapangan kosong, sisi utara, selatan, dan b
 Semua dibuat dari primitive dengan material bersama (tekstur bata, pelat logam, beton P11 + warna polos), **tidak masuk lightmap**
 (tidak perlu bake ulang), **tidak memberi bayangan** kecuali badan kontainer, dan ditandai *Batching Static* + *Occludee Static*.
 Area ini tidak terjangkau player, sehingga tidak diberi collider.
+
+| Siang | Malam |
+|---|---|
+| ![Latar sekeliling dari udara, siang](screenshots/latar_udara_siang.png) | ![Latar sekeliling dari udara, malam](screenshots/latar_udara_malam.png) |
+
+Tampak udara (kamera dokumentasi, bukan sudut yang bisa dicapai player): bengkel di tengah dengan halaman belakang bertembok di timur,
+persimpangan jalan aspal, tiang listrik berkabel, kontainer, bangunan tetangga, serta bukit di cakrawala yang memudar oleh fog.
 
 ## 6. Lighting
 
@@ -338,6 +355,27 @@ tidak tembus ke depan objek lain. Komponen `TextMeshFit` menskalakan teks agar p
 |---|---|---|
 | ![GameBot aktif](screenshots/gamebot_aktif.png) | ![Konsol](screenshots/konsol_hologram.png) | ![Pylon](screenshots/pylon.png) |
 
+### Alur misi & senter dalam gambar
+
+| 1. Pemindai di halaman | 2. Gudang gelap (lampu gudang OFF) | 3. Diterangi senter (L) |
+|---|---|---|
+| ![Pemindai](screenshots/misi_pemindai_halaman.png) | ![Gudang gelap](screenshots/gudang_gelap_tanpa_senter.png) | ![Senter](screenshots/gudang_dengan_senter.png) |
+
+| 4. Part terpasang di GameBot | 5. Mini-game kalibrasi | 6. Berhasil: GameBot menyala & melambai |
+|---|---|---|
+| ![Part terpasang](screenshots/misi_part_terpasang.png) | ![Kalibrasi](screenshots/misi_kalibrasi.png) | ![GameBot melambai](screenshots/gamebot_melambai.png) |
+
+- **1:** player memegang pemindai (tangan kiri) di halaman belakang; part yang dicari ada di dekat rongsokan & tumpukan ban.
+- **2 → 3:** posisi dan suasana sama (Malam, lampu gudang dimatikan lewat saklarnya). Tanpa senter, Sel Baterai hanya terlihat dari
+  denyut emission-nya; dengan senter, berkas spot Realtime menerangi dinding, peti, dan part di pojok gudang. Ini menunjukkan bahwa
+  lampu Realtime menambah cahaya tanpa mengubah lightmap.
+- **4:** setelah 4/4 part, konsol memasang part satu per satu: baterai (kuning) dan modul di dada GameBot, servo di bahu.
+  Mata GameBot masih redup (belum aktif).
+- **5:** mini-game timing di layar: tekan E saat jarum di zona hijau, 3 putaran.
+- **6:** kalibrasi berhasil, mata menyala (emission), lengan kanan terangkat ke depan dan melambai (`GameBotArmWave`).
+
+Gambar di atas diambil otomatis dari build Release dengan `GameBotLab.exe -fpfeatures <folder>`.
+
 Petunjuk kontrol selalu tampil, reticle berubah cyan, dan nama aksi (mis. "Aktifkan GameBot") muncul saat objek bisa diinteraksi.
 
 ---
@@ -427,37 +465,51 @@ Selain SEBELUM dan SESUDAH, ada profil **HIGH** untuk GPU yang lebih kuat. Saat 
 
 ### Hasil sebelum–sesudah (median 3×, kondisi benchmark sama)
 
-Diukur pada build final (bengkel + gudang + taman & latar luar), 11 Desember 2026.
+Diukur ulang pada build terbaru, 13 Desember 2026: bengkel + gudang + halaman belakang + latar sekeliling kawasan industri,
+lampu malam tambahan (plafon TL & gudang), senter, dan misi part. Perangkat: Ryzen 9 5900HX, AMD Radeon RX 6800M, 1920×1080 fullscreen,
+build Release, `GameBotLab.exe -fpautobench 3` (Shot 9, suasana Malam, GameBot aktif, pemanasan 2 detik + ukur 10 detik).
+Data mentah: [`screenshots/FP_benchmark.csv`](screenshots/FP_benchmark.csv).
 
-| Metrik | Sebelum (`PC`) | Sesudah (`FP_Optimized`) | Perubahan |
-|---|---|---|---|
-| FPS rata-rata | 257.7 | 294.0 | **+14.1 %** |
-| Frame time rata-rata (ms) | 3.88 | 3.40 | −12.4 % |
-| 1% low FPS | 130.6 | 180.5 | **+38.2 %** |
-| CPU main thread (ms) | 1.80 | 1.78 | −1.1 % |
-| GPU (ms) | 2.38 | 1.68 | **−29.4 %** |
-| SetPass calls | 113 | 81 | −28.3 % |
-| Draw calls | 999 | 531 | **−46.8 %** |
-| Segitiga | 962.643 | 380.402 | **−60.5 %** |
-| Shadow casters | 706 | 271 | **−61.6 %** |
-| Memori tekstur (MB) | 92.2 | 92.2 | 0 % |
+| Metrik | Sebelum (`PC`) | Sesudah (`FP_Optimized`) | Perubahan | HIGH (`FP_High`) |
+|---|---|---|---|---|
+| FPS rata-rata | 207.3 | 237.1 | **+14.4 %** | 203.7 |
+| Frame time rata-rata (ms) | 4.82 | 4.22 | −12.4 % | 4.91 |
+| 1% low FPS | 126.7 | 146.0 | **+15.3 %** | 128.1 |
+| CPU main thread (ms) | 1.86 | 1.81 | −2.7 % | 1.98 |
+| GPU (ms) | 2.79 | 1.92 | **−31.2 %** | 2.91 |
+| SetPass calls | 129 | 83 | −35.7 % | 114 |
+| Draw calls | 1.909 | 723 | **−62.1 %** | 1.361 |
+| Segitiga | 1.057.021 | 389.129 | **−63.2 %** | 992.657 |
+| Shadow casters | 978 | 383 | **−60.8 %** | 1.017 |
+| Memori tekstur (MB) | 64.7 | 64.7 | 0 % | 64.7 |
 
+Ketiga putaran tiap profil sangat konsisten (FPS SEBELUM 207.0–208.3, SESUDAH 236.9–237.7, HIGH 202.7–205.3), sehingga median mewakili.
 *Batches* tidak tersedia di build Release (penghitungnya hanya ada di build Development), sehingga dipakai *SetPass* dan *draw calls*.
 
-**Analisis.** Target 60 FPS sudah jauh terlampaui di kedua mode, jadi optimasi ini memberi ruang (*headroom*) untuk perangkat yang lebih lemah.
-Beban scene ada di **GPU** (CPU tetap ±1.8 ms), sehingga penghematan terbesar datang dari pass bayangan: shadow caster turun 62 %
-(bayangan objek kecil & lampu monitor dimatikan, shadow distance 40 → 20 m, cascade 4 → 2) dan draw call turun 47 %.
-Segitiga turun 61 % karena LOD bias 1 dan pass bayangan yang lebih sedikit. 1% low naik 38 %, artinya frame yang terlambat jauh lebih jarang
-(satu dari tiga putaran SEBELUM sempat turun ke 216 FPS, sedangkan ketiga putaran SESUDAH stabil di 290–296 FPS).
+**Perbandingan dengan pengukuran 11 Desember** (sebelum halaman belakang, latar sekeliling, dan misi): pada mode SEBELUM draw call naik
+999 → 1.909 dan segitiga 963 rb → 1.057 rb, sehingga FPS turun 258 → 207. Penyebab utamanya, tanpa occlusion culling bangunan tetangga,
+kontainer, tiang listrik, dan pohon latar ikut digambar walaupun tertutup dinding aula. Di mode SESUDAH occlusion culling membuang
+sebagian besar objek itu, jadi draw call hanya naik 531 → 723. Memori tekstur justru turun 92.2 → 64.7 MB karena tekstur rumput
+dan aset taman tidak lagi dipakai scene.
 
-**Dampak visual** (bandingkan `benchmark_sebelum.png` dan `benchmark_sesudah.png`, posisi kamera sama): hampir tidak terlihat.
-Peti, drum, dan kursi tidak lagi memberi bayangan sendiri, tetapi tetap tampak menapak lantai berkat SSAO & lightmap.
-Cahaya monitor menyebar sedikit lebih luas ke dinding karena point light-nya tidak lagi ber-shadow. Bayangan di luar 20 m tidak ada,
-tetapi aula hanya 14 m. Bloom sedikit lebih lebar. Pusat cahaya, lampu, neon, dan hologram tidak berubah.
+**Analisis.** Target 60 FPS jauh terlampaui di ketiga profil, jadi optimasi memberi ruang (*headroom*) untuk perangkat yang lebih lemah
+(lihat pengukuran Iris Xe di atas). Beban scene ada di **GPU** (CPU tetap ±1.8 ms), sehingga penghematan terbesar datang dari:
+- **Occlusion culling + LOD:** draw call −62 %, segitiga −63 %. Dampaknya kini lebih besar dari sebelumnya karena latar sekeliling
+  yang luas berada di balik dinding.
+- **Shadow budget:** shadow caster −61 % (bayangan objek kecil & lampu monitor dimatikan, shadow distance 40 → 20 m, cascade 4 → 2).
+- **SSAO lebih murah:** ikut menurunkan GPU ms −31 %.
 
-| Sebelum | Sesudah |
-|---|---|
-| ![Sebelum](screenshots/benchmark_sebelum.png) | ![Sesudah](screenshots/benchmark_sesudah.png) |
+1% low naik 15 % (126.7 → 146.0 FPS), jadi frame yang terlambat lebih jarang. Profil **HIGH** hampir sama beratnya dengan SEBELUM
+(−1.8 % FPS) walaupun memakai MSAA 4×, shadow 4096, dan shadow distance 50 m, karena occlusion culling tetap aktif dan memotong
+draw call 1.909 → 1.361. Biaya MSAA dan bayangan resolusi tinggi terbayar oleh objek yang tidak perlu digambar.
+
+**Dampak visual** (posisi kamera sama): hampir tidak terlihat antara SEBELUM dan SESUDAH. Peti, drum, dan kursi tidak lagi memberi
+bayangan sendiri, tetapi tetap tampak menapak lantai berkat SSAO & lightmap. Bloom sedikit lebih lebar. Pusat cahaya, lampu, neon,
+dan hologram tidak berubah. Pada HIGH, tepi hologram dan pylon sedikit lebih halus berkat MSAA 4×.
+
+| Sebelum | Sesudah | HIGH |
+|---|---|---|
+| ![Sebelum](screenshots/benchmark_sebelum.png) | ![Sesudah](screenshots/benchmark_sesudah.png) | ![HIGH](screenshots/benchmark_high.png) |
 
 Screenshot Profiler & Stats (diambil manual di Editor / build Development): `screenshots/profiler_sebelum.png`,
 `screenshots/profiler_sesudah.png`, `screenshots/stats_window.png` **(isi)**.

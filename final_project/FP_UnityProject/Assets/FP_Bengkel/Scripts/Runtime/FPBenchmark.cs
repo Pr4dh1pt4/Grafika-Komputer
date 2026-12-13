@@ -69,7 +69,144 @@ namespace FP
                 string dir = i + 1 < args.Length && !args[i + 1].StartsWith("-") ? args[i + 1]
                     : Path.GetFullPath(Path.Combine(Application.dataPath, "..", "screenshots"));
                 StartCoroutine(AutoScreenshots(dir));
+                return;
             }
+            i = Array.IndexOf(args, "-fpfeatures");
+            if (i >= 0)
+            {
+                string dir = i + 1 < args.Length && !args[i + 1].StartsWith("-") ? args[i + 1]
+                    : Path.GetFullPath(Path.Combine(Application.dataPath, "..", "screenshots"));
+                StartCoroutine(AutoFeatureShots(dir));
+            }
+        }
+
+        // ------------------------------------------------------------------ screenshot fitur (dokumentasi laporan)
+        //   GameBotLab.exe -fpfeatures <folder> : menjalankan alur fitur secara otomatis lalu memotretnya:
+        //   pemindai di halaman, gudang gelap vs senter, part terpasang, mini-game kalibrasi, GameBot melambai,
+        //   dan latar sekeliling dari udara (Siang & Malam). Dijalankan terpisah dari -fpshots karena misi
+        //   harus dimulai dari kondisi awal (belum selesai).
+        IEnumerator AutoFeatureShots(string dir)
+        {
+            Directory.CreateDirectory(dir);
+            P11HUD.SetVisible(false);
+            yield return new WaitForSecondsRealtime(3f);
+            if (optimization != null) optimization.Apply(false);
+            var mission = FindAnyObjectByType<GameBotMission>();
+
+            // 1. Siang - pemindai dipegang, part berdenyut di pojok halaman belakang
+            var scannerPickup = FindAnyObjectByType<ScannerPickup>();
+            if (scannerPickup != null) scannerPickup.Interact(null);
+            director.Select(-1);
+            yield return PoseAndShoot(dir, new Vector3(14.6f, 0f, -3.6f), 134f, "fitur_pemindai_halaman");
+
+            // 2. Malam - gudang dengan lampu gudang dimatikan: tanpa senter lalu dengan senter
+            if (dayNight != null && !dayNight.IsNight)
+            {
+                dayNight.SetNight(true);
+                while (dayNight.IsBusy) yield return null;
+            }
+            var storeSwitch = FindSwitch("Lampu gudang");
+            if (storeSwitch != null && storeSwitch.IsOn) storeSwitch.Interact(null);
+            director.Select(-1);
+            yield return PoseAndShoot(dir, new Vector3(-8.2f, 0f, -0.2f), -63f, "fitur_gudang_gelap");
+            var flashPickup = FindAnyObjectByType<FlashlightPickup>();
+            if (flashPickup != null) flashPickup.Interact(null);
+            yield return new WaitForSecondsRealtime(0.5f);                  // kedip awal senter selesai
+            yield return PoseAndShoot(dir, new Vector3(-8.2f, 0f, -0.2f), -63f, "fitur_senter_gudang");
+            var flashlight = FindAnyObjectByType<PlayerFlashlight>();
+            if (flashlight != null) flashlight.SetOn(false);
+            if (storeSwitch != null && !storeSwitch.IsOn) storeSwitch.Interact(null);
+
+            // 3. Pasang part (F7 demo: semua part ditemukan) lalu mini-game kalibrasi
+            if (mission != null && activator != null)
+            {
+                mission.DemoCollectAll();
+                activator.Interact(null);                                   // konsol: pasang part
+                float timeout = Time.realtimeSinceStartup + 10f;
+                while (mission.CurrentState != GameBotMission.State.Kalibrasi && Time.realtimeSinceStartup < timeout) yield return null;
+                director.Select(1);                                         // close-up GameBot
+                yield return new WaitForSecondsRealtime(1.5f);
+                Shoot(dir, "fitur_part_terpasang");
+                yield return null;
+                director.Select(-1);
+                yield return Pose(new Vector3(-2.5f, 0f, -1.15f), -10f);
+                activator.Interact(null);                                   // konsol: mulai kalibrasi
+                yield return new WaitForSecondsRealtime(1.2f);
+                Shoot(dir, "fitur_kalibrasi");
+                yield return null;
+                yield return null;
+
+                // 4. kalibrasi berhasil -> GameBot menyala & melambai
+                mission.ForceComplete();
+                activator.ActivateNow();
+                while (activator.IsBusy) yield return null;
+                director.Select(1);
+                yield return new WaitForSecondsRealtime(1.4f);
+                Shoot(dir, "fitur_gamebot_lambai");
+                yield return null;
+            }
+
+            // 5. latar sekeliling (kawasan industri) dari udara, Malam lalu Siang
+            foreach (bool night in new[] { true, false })
+            {
+                if (dayNight != null && dayNight.IsNight != night)
+                {
+                    dayNight.SetNight(night);
+                    while (dayNight.IsBusy) yield return null;
+                }
+                director.Select(0);
+                var cam = director.ActiveCamera;
+                if (cam == null) continue;
+                var oldPos = cam.transform.position;
+                var oldRot = cam.transform.rotation;
+                float oldFar = cam.farClipPlane, oldFov = cam.fieldOfView;
+                cam.transform.position = new Vector3(-30f, 24f, -34f);
+                cam.transform.LookAt(new Vector3(3f, 0f, 2f));
+                cam.farClipPlane = 600f;
+                cam.fieldOfView = 55f;
+                yield return new WaitForSecondsRealtime(1.5f);
+                Shoot(dir, "fitur_latar_udara_" + (night ? "malam" : "siang"));
+                yield return null;
+                yield return null;
+                cam.transform.SetPositionAndRotation(oldPos, oldRot);
+                cam.farClipPlane = oldFar;
+                cam.fieldOfView = oldFov;
+            }
+            yield return new WaitForSecondsRealtime(1f);
+            Application.Quit();
+        }
+
+        static LightSwitch FindSwitch(string label)
+        {
+            foreach (var s in FindObjectsByType<LightSwitch>(FindObjectsInactive.Exclude, FindObjectsSortMode.None))
+                if (s.DisplayName == label) return s;
+            return null;
+        }
+
+        IEnumerator Pose(Vector3 pos, float yaw)
+        {
+            var p = director != null ? director.PlayerTransform : null;
+            if (p != null)
+            {
+                var cc = p.GetComponent<CharacterController>();
+                if (cc != null) cc.enabled = false;
+                p.SetPositionAndRotation(pos, Quaternion.Euler(0f, yaw, 0f));
+                if (cc != null) cc.enabled = true;
+            }
+            yield return new WaitForSecondsRealtime(1.5f);
+        }
+
+        IEnumerator PoseAndShoot(string dir, Vector3 pos, float yaw, string name)
+        {
+            yield return Pose(pos, yaw);
+            Shoot(dir, name);
+            yield return null;
+            yield return null;
+        }
+
+        static void Shoot(string dir, string name)
+        {
+            ScreenCapture.CaptureScreenshot(Path.Combine(dir, "auto_" + name + ".png"));
         }
 
         IEnumerator AutoBenchmark(int repeats)
