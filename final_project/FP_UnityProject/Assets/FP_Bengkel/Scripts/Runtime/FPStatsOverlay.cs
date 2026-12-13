@@ -60,7 +60,7 @@ namespace FP
                 "Memori tekstur: " + stats.TextureMemoryMB.ToString("0") + " MB\n" +
                 "Resolusi     : " + Screen.width + " x " + Screen.height + "\n" +
                 (optimization != null ? optimization.Describe() : "");
-            GUI.Box(new Rect(20, 1080 - 300, 640, 280), t, style);
+            GUI.Box(new Rect(20, 1080 - 370, 680, 350), t, style);
         }
     }
 }

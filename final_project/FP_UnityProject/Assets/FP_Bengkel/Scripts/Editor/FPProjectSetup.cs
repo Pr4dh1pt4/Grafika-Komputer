@@ -35,6 +35,7 @@ namespace FP.EditorTools
             var baseline = BaselineAsset();
             var optimized = CreateOptimizedAsset(baseline);
             EnsureQualityLevel(OptimizedQuality, optimized, OptLodBias);
+            FPExtras.EnsureHighQualityLevel();       // profil HIGH untuk GPU diskrit
 
             PlayerSettings.productName = "GameBot Lab - Final Project";
             PlayerSettings.companyName = "Kelompok Murid Bapak";
@@ -48,7 +49,7 @@ namespace FP.EditorTools
             Debug.Log("[FP] Setup project selesai. Quality level: " + string.Join(", ", QualitySettings.names));
         }
 
-        static UniversalRenderPipelineAsset BaselineAsset()
+        internal static UniversalRenderPipelineAsset BaselineAsset()
         {
             int idx = Array.IndexOf(QualitySettings.names, BaselineQuality);
             RenderPipelineAsset a = idx >= 0 ? QualitySettings.GetRenderPipelineAssetAt(idx) : null;
@@ -109,7 +110,7 @@ namespace FP.EditorTools
         static void SetIntRel(SerializedObject so, string path, int v) { var p = so.FindProperty(path); if (p != null) p.intValue = v; else Debug.LogWarning("[FP] properti " + path + " tidak ada"); }
 
         /// <summary>Tambah / perbarui quality level dengan URP asset tertentu (ProjectSettings/QualitySettings.asset).</summary>
-        static void EnsureQualityLevel(string name, RenderPipelineAsset rp, float lodBias)
+        internal static void EnsureQualityLevel(string name, RenderPipelineAsset rp, float lodBias)
         {
             var qs = AssetDatabase.LoadAllAssetsAtPath("ProjectSettings/QualitySettings.asset").FirstOrDefault();
             if (qs == null) throw new Exception("QualitySettings.asset tidak bisa dibaca.");

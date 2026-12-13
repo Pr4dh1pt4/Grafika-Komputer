@@ -1,11 +1,13 @@
-// FPGardenBuilder.cs - Final Project: latar luar + taman kecil di sisi timur bengkel.
+// FPGardenBuilder.cs - Final Project: halaman belakang bengkel di sisi timur (sebelumnya taman kecil).
 //
-//   - pintu taman di dinding timur (di antara dua jendela), DoorInteract seperti pintu gudang
-//   - halaman rumput berpagar kayu, jalan setapak batu, plaza bundar dengan pohon di pot batu & dua bangku
-//   - aset Poly Haven (CC0): bangku, kotak tanaman, pot tanaman, batu besar, kurcaci taman
-//   - pohon stilasi buatan sendiri (batang + kanopi low-poly), serasi dengan GameBot yang juga dari primitive
-//   - lampu taman & lampu dinding: menyala hanya saat Malam (DayNightController.nightOnlyObjects)
-//   - latar: tanah luas + deretan pohon di luar pagar (tanpa lightmap & tanpa bayangan agar ringan)
+//   - pintu belakang di dinding timur (di antara dua jendela), DoorInteract seperti pintu gudang
+//   - seluruh lantai paving block (tanpa rumput / tanaman), gerbang geser di tembok selatan, marka kuning area servis
+//   - tembok bata keliling dengan pilar & kepala tembok beton (pengganti pagar kayu), ber-collider
+//   - barang bekas di sisi & pojok: tumpukan ban, rongsokan logam, blok mesin, palet, peti & drum (Poly Haven CC0),
+//     rak suku cadang GameBot bekas
+//   - lampu halaman & lampu dinding: menyala hanya saat Malam (DayNightController.nightOnlyObjects)
+//   - latar: tanah luas + deretan pohon di luar tembok (tanpa lightmap & tanpa bayangan agar ringan)
+//   - menu Final Project > Tambahan > Ganti Taman jadi Halaman Belakang: mengganti versi lama di scene aktif
 //
 // Koordinat dalam meter. Dinding timur bagian luar ada di x = HallX + T = 7.25.
 
@@ -27,13 +29,14 @@ namespace FP.EditorTools
 
         const float WallOut = P11B.HallX + P11B.T;       // 7.25
         const float GardenEndX = 19.25f;                  // pagar timur
-        const float GardenZ = 8f;                         // pagar utara/selatan: z = +-8
+        const float GardenZ = 8f;                         // tembok utara/selatan: z = +-8
+        const float GateX = 15f, GateW = 3.6f;            // gerbang geser di tembok selatan
         static readonly Vector3 PlazaPos = new Vector3(14.5f, 0f, 0f);
 
         public static Result Build(Transform env, Transform props, Transform lighting)
         {
             var r = new Result();
-            var garden = P11B.Group("Taman_Luar", props);
+            var garden = P11B.Group("Halaman_Belakang", props);
             var man = P11B.LoadManifest();
             P11B.SurfaceEntry S(string n)
             {
@@ -57,69 +60,93 @@ namespace FP.EditorTools
             var metal = P11B.Mat("M_Metal_Dark");
             var glowMat = FPAssets.UnlitAdditiveMat("M_FX_LampGlow", "SoftDot", new Color(2.4f, 1.7f, 1.0f, 0.85f));
 
-            // ---------- tanah: halaman (lightmap) + latar luas (tanpa lightmap, cukup probe)
+            // ---------- lantai halaman belakang (beton, lightmap) + latar luas (tanpa lightmap, cukup probe)
             var ground = P11B.Group("Tanah", garden);
-            var lawn = P11B.Box("Rumput_Halaman", ground, new Vector3((WallOut + GardenEndX) / 2f, -0.05f, 0f),
-                new Vector3(GardenEndX - WallOut, 0.1f, 2 * GardenZ), grass);
+            var yardMat = P11B.SurfaceMaterial("M_FP_LantaiHalaman", S("garage_floor"), new Color(0.92f, 0.9f, 0.87f));
+            var paving = P11B.SurfaceMaterial("M_FP_PavingBlok", S("stone_pathway"), new Color(0.72f, 0.72f, 0.74f));
+            var yellow = P11B.LitMaterial("M_FP_CatKuning", new P11B.LitSpec { baseColor = new Color(0.95f, 0.72f, 0.08f), smoothness = 0.35f });
+            var wallMat = P11B.SurfaceMaterial("M_FP_TembokHalaman", S("factory_brick"), new Color(0.92f, 0.9f, 0.86f));
+            var pillarMat = P11B.Mat("M_Floor_Concrete");
+            var lawn = P11B.Box("Lantai_PavingBlok", ground, new Vector3((WallOut + GardenEndX) / 2f, -0.05f, 0f),
+                new Vector3(GardenEndX - WallOut, 0.1f, 2 * GardenZ), paving);
             SetLightmapScale(lawn, 0.3f);
             var far = P11B.Box("Rumput_Latar", ground, new Vector3(40f, -0.16f, 0f), new Vector3(150f, 0.1f, 150f), grassFar, true, false);
             NoGI(far, true);
 
-            // ---------- jalan setapak & plaza
-            float pathLen = PlazaPos.x - 2.1f - WallOut;
-            P11B.Box("JalanSetapak", ground, new Vector3(WallOut + pathLen / 2f, 0.006f, 0f), new Vector3(pathLen, 0.012f, 1.4f), stone, false);
-            var plaza = Prim(PrimitiveType.Cylinder, "Plaza", ground, PlazaPos + new Vector3(0f, 0.006f, 0f), new Vector3(4.4f, 0.006f, 4.4f), plazaMat, false);
-            P11B.SetStaticRecursive(plaza, true);
+            // marka area servis (cat kuning) di sisi utara halaman
+            var zone = P11B.Group("Marka_AreaServis", ground);
+            Vector3 zc = new Vector3(13.2f, 0.004f, 3.9f), zs = new Vector3(6.0f, 0f, 4.2f);
+            P11B.Box("Garis", zone, zc + new Vector3(0f, 0f, zs.z / 2f), new Vector3(zs.x, 0.008f, 0.12f), yellow, false);
+            P11B.Box("Garis", zone, zc - new Vector3(0f, 0f, zs.z / 2f), new Vector3(zs.x, 0.008f, 0.12f), yellow, false);
+            P11B.Box("Garis", zone, zc + new Vector3(zs.x / 2f, 0f, 0f), new Vector3(0.12f, 0.008f, zs.z), yellow, false);
+            P11B.Box("Garis", zone, zc - new Vector3(zs.x / 2f, 0f, 0f), new Vector3(0.12f, 0.008f, zs.z), yellow, false);
 
-            // pot batu di tengah plaza + pohon
-            var pot = Prim(PrimitiveType.Cylinder, "PotBatu_Tengah", garden, PlazaPos + new Vector3(0f, 0.2f, 0f), new Vector3(1.3f, 0.2f, 1.3f), rim, true);
-            P11B.SetStaticRecursive(pot, true);
-            Prim(PrimitiveType.Cylinder, "Tanah_Pot", pot.transform.parent, PlazaPos + new Vector3(0f, 0.405f, 0f), new Vector3(1.15f, 0.005f, 1.15f), soil, false);
-            Tree(garden, "Pohon_Tengah", PlazaPos + new Vector3(0f, 0.4f, 0f), 3.0f, leaf1, bark, true);
-
-            // ---------- aset Poly Haven (CC0)
-            P11B.Place("P_TamanBangku", garden, PlazaPos + new Vector3(0f, 0.012f, 2.75f), 180f, "Bangku_Utara");
-            P11B.Place("P_TamanBangku", garden, PlazaPos + new Vector3(0f, 0.012f, -2.75f), 0f, "Bangku_Selatan");
-            P11B.Place("P_TamanKotakTanaman2", garden, new Vector3(WallOut + 0.5f, 0f, -2.5f), 90f, "KotakTanaman_JendelaSelatan");
-            P11B.Place("P_TamanKotakTanaman1", garden, new Vector3(WallOut + 0.5f, 0f, 2.5f), 90f, "KotakTanaman_JendelaUtara");
-            P11B.Place("P_TamanKotakTanaman3", garden, new Vector3(18.0f, 0f, -6.8f), 0f, "KotakTanaman_SudutTenggara");
-            P11B.Place("P_TamanKotakTanaman3", garden, new Vector3(10.0f, 0f, 6.9f), 180f, "KotakTanaman_Utara");
-            foreach (var z in new[] { -0.95f, 0.95f })
-            {
-                var p = P11B.Place("P_TamanPotTanaman", garden, new Vector3(WallOut + 0.35f, 0f, z), 0f, "PotTanaman_Pintu");
-                p.transform.localScale = Vector3.one * 2f;
-            }
-            P11B.Place("P_TamanBatu", garden, new Vector3(17.6f, 0f, 6.0f), 35f, "BatuBesar");
-            P11B.Place("P_TamanKurcaci", garden, PlazaPos + new Vector3(1.6f, 0.012f, -2.1f), -120f, "KurcaciTaman");
-
-            // ---------- pohon taman (buatan sendiri)
-            Tree(garden, "Pohon_BaratDaya", new Vector3(9.6f, 0f, -6.3f), 3.6f, leaf2, bark, true);
-            Tree(garden, "Pohon_Timur", new Vector3(18.3f, 0f, -1.0f), 4.2f, leaf1, bark, true);   // tepi kanan bingkai Shot 8, tidak menutup taman
-            Tree(garden, "Pohon_TimurLaut", new Vector3(18.0f, 0f, 3.2f), 3.8f, leaf2, bark, true);
-            Tree(garden, "Pohon_Utara", new Vector3(12.8f, 0f, 6.6f), 3.4f, leaf1, bark, true);
-
-            // ---------- pagar kayu + collider tak terlihat (player tidak keluar halaman)
-            var fence = P11B.Group("Pagar", garden);
-            FenceLine(fence, new Vector3(GardenEndX - 0.05f, 0f, -GardenZ), new Vector3(GardenEndX - 0.05f, 0f, GardenZ), fenceMat);
-            FenceLine(fence, new Vector3(WallOut, 0f, GardenZ - 0.05f), new Vector3(GardenEndX, 0f, GardenZ - 0.05f), fenceMat);
-            FenceLine(fence, new Vector3(WallOut, 0f, -GardenZ + 0.05f), new Vector3(GardenEndX, 0f, -GardenZ + 0.05f), fenceMat);
-            // pojok barat (arah gudang): celah antara sudut bangunan (z = +-5.25) dan pagar utara/selatan (z = +-8)
+            // ---------- tembok bata keliling (pengganti pagar kayu) + gerbang geser di sisi selatan
+            var walls = P11B.Group("Tembok", garden);
+            WallLine(walls, new Vector3(GardenEndX - 0.1f, 0f, -GardenZ), new Vector3(GardenEndX - 0.1f, 0f, GardenZ), wallMat, pillarMat);
+            WallLine(walls, new Vector3(WallOut, 0f, GardenZ - 0.1f), new Vector3(GardenEndX, 0f, GardenZ - 0.1f), wallMat, pillarMat);
+            WallLine(walls, new Vector3(WallOut, 0f, -GardenZ + 0.1f), new Vector3(GateX - GateW / 2f, 0f, -GardenZ + 0.1f), wallMat, pillarMat);
+            WallLine(walls, new Vector3(GateX + GateW / 2f, 0f, -GardenZ + 0.1f), new Vector3(GardenEndX, 0f, -GardenZ + 0.1f), wallMat, pillarMat);
+            // pojok barat (arah gudang): celah antara sudut bangunan (z = +-5.25) dan tembok utara/selatan (z = +-8)
             const float BuildingZ = P11B.HallZ + P11B.T;      // 5.25
-            FenceLine(fence, new Vector3(WallOut + 0.05f, 0f, BuildingZ), new Vector3(WallOut + 0.05f, 0f, GardenZ), fenceMat);
-            FenceLine(fence, new Vector3(WallOut + 0.05f, 0f, -GardenZ), new Vector3(WallOut + 0.05f, 0f, -BuildingZ), fenceMat);
+            WallLine(walls, new Vector3(WallOut + 0.1f, 0f, BuildingZ), new Vector3(WallOut + 0.1f, 0f, GardenZ), wallMat, pillarMat);
+            WallLine(walls, new Vector3(WallOut + 0.1f, 0f, -GardenZ), new Vector3(WallOut + 0.1f, 0f, -BuildingZ), wallMat, pillarMat);
+            Gate(walls, new Vector3(GateX, 0f, -GardenZ + 0.1f), GateW, metal);
 
-            // ---------- latar: deretan pohon di luar pagar (ringan: tanpa bayangan & lightmap)
-            var backdrop = P11B.Group("Latar_Pohon", garden);
-            var rnd = new System.Random(11);
+            // ---------- barang & suku cadang bekas di sisi dan pojok halaman
+            var scrap = P11B.Group("Barang_Bekas", garden);
+            var rubber = FPAssets.Mat("M_FP_Rubber");
+            var rust = P11B.LitMaterial("M_FP_LogamBerkarat", new P11B.LitSpec { baseColor = new Color(0.42f, 0.22f, 0.12f), metallic = 0.55f, smoothness = 0.25f });
+            var wood = P11B.Mat("M_Wood_Workbench");
+            var botRed = P11B.Mat("M_GameBot_PBR");
+            var rnd = new System.Random(7);
             float Rand(float a, float b) => a + (float)rnd.NextDouble() * (b - a);
+            // pojok timur laut: tumpukan ban bekas
+            TireStack(scrap, new Vector3(18.4f, 0f, 7.0f), 4, rubber, metal);
+            TireStack(scrap, new Vector3(17.4f, 0f, 7.1f), 3, rubber, metal);
+            TireStack(scrap, new Vector3(18.3f, 0f, 6.0f), 2, rubber, metal);
+            var lean = Tire(scrap, new Vector3(16.5f, 0.36f, 7.55f), rubber, metal);
+            lean.transform.rotation = Quaternion.Euler(0f, 0f, 75f) * Quaternion.Euler(90f, 0f, 0f);
+            // pojok tenggara: rongsokan logam + blok mesin di atas palet
+            for (int i = 0; i < 12; i++)
+            {
+                var piece = Prim(PrimitiveType.Cube, "Rongsokan", scrap, new Vector3(Rand(17.2f, 18.7f), Rand(0.05f, 0.45f), Rand(-7.5f, -6.0f)),
+                    new Vector3(Rand(0.3f, 1.2f), Rand(0.03f, 0.25f), Rand(0.2f, 0.9f)), i % 3 == 0 ? metal : rust, false);
+                piece.transform.rotation = Quaternion.Euler(Rand(-25f, 25f), Rand(0f, 360f), Rand(-25f, 25f));
+            }
+            Pallet(scrap, new Vector3(15.6f, 0f, -6.9f), 0f, wood);
+            var engine = P11B.Group("BlokMesin_Bekas", scrap);
+            engine.position = new Vector3(15.6f, 0.16f, -6.9f);
+            Prim(PrimitiveType.Cube, "Blok", engine, engine.position + new Vector3(0f, 0.3f, 0f), new Vector3(0.9f, 0.55f, 0.6f), rust, false);
+            for (int c = 0; c < 4; c++)
+                Prim(PrimitiveType.Cylinder, "Silinder", engine, engine.position + new Vector3(-0.3f + c * 0.2f, 0.66f, 0f), new Vector3(0.14f, 0.08f, 0.14f), metal, false);
+            // sisi utara: palet bertumpuk, peti kayu, drum
+            for (int i = 0; i < 3; i++) Pallet(scrap, new Vector3(10.2f, i * 0.15f, 7.0f), i * 4f, wood);
+            var leanPallet = Pallet(scrap, new Vector3(11.6f, 0.55f, 7.6f), 0f, wood);
+            leanPallet.rotation = Quaternion.Euler(-70f, 0f, 0f);
+            P11B.Place("P_WoodenCrate", scrap, new Vector3(9.0f, 0f, 7.1f), 12f, "Peti_Halaman1");
+            P11B.Place("P_WoodenCrate", scrap, new Vector3(9.05f, 0.35f, 7.05f), -6f, "Peti_Halaman2");
+            // sisi selatan: drum oli & rak suku cadang GameBot bekas
+            P11B.Place("P_Barrel", scrap, new Vector3(9.0f, 0f, -7.1f), 0f, "Drum_Halaman1");
+            P11B.Place("P_Barrel", scrap, new Vector3(9.75f, 0f, -7.25f), 40f, "Drum_Halaman2");
+            P11B.Place("P_Barrel", scrap, new Vector3(9.35f, 0f, -6.4f), 80f, "Drum_Halaman3");
+            SpareRack(scrap, new Vector3(11.8f, 0f, -7.35f), metal, botRed, rubber);
+            foreach (Transform t in scrap)
+                if (!t.name.StartsWith("Peti_") && !t.name.StartsWith("Drum_")) NoGI(t.gameObject, true);
+            AddScrapColliders(scrap);                          // player tidak bisa menembus barang bekas
+
+            // ---------- latar: deretan pohon di luar tembok (ringan: tanpa bayangan & lightmap)
+            var backdrop = P11B.Group("Latar_Pohon", garden);
+            var rndTree = new System.Random(11);
+            float RandT(float a, float b) => a + (float)rndTree.NextDouble() * (b - a);
             for (float z = -13f; z <= 13.01f; z += 2.6f)
-                Tree(backdrop, "PohonLatar", new Vector3(Rand(21.5f, 26f), 0f, z + Rand(-0.6f, 0.6f)), Rand(4.5f, 7.5f), rnd.Next(2) == 0 ? leaf1 : leaf2, bark, false);
+                Tree(backdrop, "PohonLatar", new Vector3(RandT(21.5f, 26f), 0f, z + RandT(-0.6f, 0.6f)), RandT(4.5f, 7.5f), rndTree.Next(2) == 0 ? leaf1 : leaf2, bark, false);
             for (float x = 9f; x <= 20.01f; x += 2.8f)
                 foreach (float side in new[] { -1f, 1f })
-                    Tree(backdrop, "PohonLatar", new Vector3(x + Rand(-0.5f, 0.5f), 0f, side * Rand(10.5f, 13f)), Rand(4.5f, 7f), rnd.Next(2) == 0 ? leaf1 : leaf2, bark, false);
+                    Tree(backdrop, "PohonLatar", new Vector3(x + RandT(-0.5f, 0.5f), 0f, side * RandT(10.5f, 13f)), RandT(4.5f, 7f), rndTree.Next(2) == 0 ? leaf1 : leaf2, bark, false);
 
-            // ---------- lampu taman (menyala saat Malam)
-            foreach (var pos in new[] { new Vector3(9.0f, 0f, 1.1f), new Vector3(11.6f, 0f, -1.1f), new Vector3(16.7f, 0f, 1.7f), new Vector3(16.7f, 0f, -1.7f) })
+            // ---------- lampu halaman (menyala saat Malam), dekat tembok
+            foreach (var pos in new[] { new Vector3(13.0f, 0f, 7.35f), new Vector3(18.6f, 0f, 2.0f), new Vector3(18.6f, 0f, -3.0f), new Vector3(8.6f, 0f, -4.6f) })
                 r.nightOnly.Add(LampPost(garden, pos, metal, lampGlass, glowMat));
 
             // ---------- pintu taman di dinding timur
@@ -130,14 +157,14 @@ namespace FP.EditorTools
                 new Vector3(0.06f, P11B.DoorH - 0.02f, P11B.DoorW - 0.04f), P11B.Mat("M_Door_Metal"), true, false);
             foreach (float side in new[] { -1f, 1f })
                 P11B.Box("Gagang", hinge.transform, new Vector3(side * 0.06f, 1.0f, P11B.DoorW - 0.15f), new Vector3(0.04f, 0.04f, 0.14f), P11B.Mat("M_Exp_Logam"), false, false);
-            hinge.AddComponent<DoorInteract>().Configure("taman", hinge.transform, 100f);   // membuka ke luar (+X)
+            hinge.AddComponent<DoorInteract>().Configure("halaman belakang", hinge.transform, 100f);   // membuka ke luar (+X)
 
             // tanda "TAMAN" di atas pintu (sisi dalam) + lampu dinding di luar
             var sign = P11B.Group("Tanda_Taman", props);
             sign.position = new Vector3(P11B.HallX - 0.03f, P11B.DoorH + 0.35f, 0f);
             sign.rotation = Quaternion.Euler(0f, 90f, 0f);
             P11B.Box("Panel", sign, Vector3.zero, new Vector3(0.7f, 0.22f, 0.03f), P11B.Mat("M_Emission_Sign"), false);
-            P11B.Text("Teks", sign, new Vector3(0f, 0f, -0.02f), Quaternion.identity, "TAMAN", 0.02f, Color.black, new Vector2(0.58f, 0.15f));
+            P11B.Text("Teks", sign, new Vector3(0f, 0f, -0.02f), Quaternion.identity, "HALAMAN", 0.02f, Color.black, new Vector2(0.58f, 0.15f));
             var wallLamp = P11B.Group("LampuDinding_Taman", garden);
             wallLamp.position = new Vector3(WallOut + 0.1f, P11B.DoorH + 0.45f, 0f);
             P11B.Box("Rumah_Lampu", wallLamp, Vector3.zero, new Vector3(0.2f, 0.14f, 0.3f), metal, false, false);
@@ -153,13 +180,12 @@ namespace FP.EditorTools
             board.rotation = Quaternion.Euler(0f, 90f, 0f);                 // muka papan menghadap -X: terbaca saat keluar pintu
             P11B.Box("Tiang", board, new Vector3(0f, 0.55f, 0f), new Vector3(0.08f, 1.1f, 0.08f), fenceMat, true);
             P11B.Box("Papan", board, new Vector3(0f, 1.15f, 0f), new Vector3(0.9f, 0.4f, 0.05f), fenceMat, false);
-            P11B.Text("Teks", board, new Vector3(0f, 1.15f, -0.03f), Quaternion.identity, "TAMAN GAMEBOT", 0.02f, new Color(0.12f, 0.08f, 0.05f), new Vector2(0.8f, 0.2f));
-            board.gameObject.AddComponent<InfoPoint>().Configure("Taman GameBot",
-                "<b>Latar luar & taman kecil</b> di sisi timur bengkel, diakses lewat pintu taman.\n" +
-                "<b>Aset Poly Haven (CC0):</b> bangku kayu, 3 kotak tanaman, pot tanaman, batu besar, kurcaci taman, " +
-                "tekstur rumput (grass_ground) & jalan batu (stone_pathway).\n" +
-                "<b>Buatan kelompok:</b> pohon stilasi, pagar, lampu taman, plaza.\n" +
-                "<b>Malam:</b> 4 lampu taman + lampu dinding menyala (Realtime).");
+            P11B.Text("Teks", board, new Vector3(0f, 1.15f, -0.03f), Quaternion.identity, "HALAMAN SERVIS", 0.02f, new Color(0.12f, 0.08f, 0.05f), new Vector2(0.8f, 0.2f));
+            board.gameObject.AddComponent<InfoPoint>().Configure("Halaman Servis",
+                "<b>Halaman belakang bengkel</b> di sisi timur, diakses lewat pintu belakang. Lantai paving block, gerbang geser di sisi selatan.\n" +
+                "<b>Barang bekas:</b> tumpukan ban, rongsokan logam, blok mesin, palet, peti, drum oli, rak suku cadang GameBot.\n" +
+                "<b>Aset Poly Haven (CC0):</b> peti kayu, drum, tekstur bata (factory_brick) & paving block (stone_pathway).\n" +
+                "<b>Malam:</b> 4 lampu halaman + lampu dinding menyala (Realtime).");
 
             // light probe halaman (objek dinamis di luar: player, pintu)
             var lpg = new GameObject("LightProbeGroup_Taman").AddComponent<LightProbeGroup>();
@@ -173,6 +199,88 @@ namespace FP.EditorTools
 
             foreach (var g in r.nightOnly) g.SetActive(false);    // suasana awal: Siang
             return r;
+        }
+
+        // ================================================================== ganti taman -> halaman belakang (scene aktif)
+        [MenuItem("Final Project/Tambahan/Ganti Taman jadi Halaman Belakang (scene aktif)", false, 72)]
+        public static void ReplaceGardenMenu()
+        {
+            P11B.Guard(() =>
+            {
+                var scene = UnityEditor.SceneManagement.EditorSceneManager.GetActiveScene();
+                var roots = scene.GetRootGameObjects();
+                GameObject Root(string n) => System.Array.Find(roots, g => g.name == n);
+                var env = Root("Environment"); var props = Root("Props"); var lighting = Root("Lighting"); var systems = Root("Systems");
+                if (env == null || props == null || lighting == null || systems == null)
+                {
+                    EditorUtility.DisplayDialog("Final Project", "Buka scene FP_Bengkel dulu, lalu jalankan menu ini lagi.", "OK");
+                    return;
+                }
+                // hapus taman / halaman lama beserta pintu, tanda, dan light probe-nya
+                var old = new List<GameObject>();
+                foreach (var root in new[] { env, props, lighting })
+                    foreach (var t in root.GetComponentsInChildren<Transform>(true))
+                        if (t.name == "Taman_Luar" || t.name == "Halaman_Belakang" || t.name == "Pintu_Taman (engsel)" ||
+                            t.name == "Tanda_Taman" || t.name == "LightProbeGroup_Taman")
+                            old.Add(t.gameObject);
+                foreach (var g in old) if (g != null) Object.DestroyImmediate(g);
+
+                var result = Build(env.transform, props.transform, lighting.transform);
+                var dayNight = systems.GetComponent<DayNightController>();
+                if (dayNight != null)
+                {
+                    var so = new SerializedObject(dayNight);
+                    var arr = so.FindProperty("nightOnlyObjects");
+                    for (int i = arr.arraySize - 1; i >= 0; i--)
+                        if (arr.GetArrayElementAtIndex(i).objectReferenceValue == null) arr.DeleteArrayElementAtIndex(i);
+                    foreach (var g in result.nightOnly)
+                    {
+                        arr.arraySize++;
+                        arr.GetArrayElementAtIndex(arr.arraySize - 1).objectReferenceValue = g;
+                    }
+                    so.ApplyModifiedPropertiesWithoutUndo();
+                }
+                UnityEditor.SceneManagement.EditorSceneManager.MarkSceneDirty(scene);
+                UnityEditor.SceneManagement.EditorSceneManager.SaveScene(scene);
+                AssetDatabase.SaveAssets();
+                EditorUtility.DisplayDialog("Final Project",
+                    "Taman sudah diganti menjadi halaman belakang (lantai paving block, tembok bata, gerbang, barang bekas; rumput & tanaman dihapus).\n\n" +
+                    "Karena lantai & tembok masuk lightmap, jalankan lagi:\n4. Bake Day & Night\n5. Bake Occlusion Culling", "OK");
+            });
+        }
+
+        // ================================================================== collider barang bekas
+        /// <summary>
+        /// Barang bekas dibuat dari primitive tanpa collider -> player bisa menembus. Setiap renderer di grup yang belum
+        /// punya collider diberi BoxCollider (ukuran otomatis = bounds mesh). Prefab yang sudah ber-collider (peti, drum) dilewati.
+        /// </summary>
+        public static int AddScrapColliders(Transform scrap)
+        {
+            int added = 0;
+            foreach (Transform item in scrap)
+            {
+                if (item.GetComponentInChildren<Collider>(true) != null) continue;
+                foreach (var mr in item.GetComponentsInChildren<MeshRenderer>(true))
+                {
+                    if (mr.GetComponent<Collider>() != null) continue;
+                    mr.gameObject.AddComponent<BoxCollider>();
+                    added++;
+                }
+            }
+            return added;
+        }
+
+        [MenuItem("Final Project/Tambahan/Perbaiki Collider Barang Bekas (scene aktif)", false, 73)]
+        public static void FixScrapCollidersMenu()
+        {
+            var scene = UnityEditor.SceneManagement.EditorSceneManager.GetActiveScene();
+            int added = 0;
+            foreach (var root in scene.GetRootGameObjects())
+                foreach (var t in root.GetComponentsInChildren<Transform>(true))
+                    if (t.name == "Barang_Bekas") added += AddScrapColliders(t);
+            UnityEditor.SceneManagement.EditorSceneManager.MarkSceneDirty(scene);
+            UnityEditor.SceneManagement.EditorSceneManager.SaveScene(scene);
+            EditorUtility.DisplayDialog("Final Project", added + " collider ditambahkan pada barang bekas di halaman belakang.\nTidak perlu bake ulang.", "OK");
         }
 
         // ================================================================== bagian
@@ -203,6 +311,95 @@ namespace FP.EditorTools
                 NoGI(root.gameObject, false);
                 Object.DestroyImmediate(trunk.GetComponent<Collider>());     // di luar pagar, tidak terjangkau player
             }
+        }
+
+        const float WallH = 2.6f;
+
+        /// <summary>Tembok bata halaman: dinding (collider, masuk lightmap) + pilar beton tiap ±3 m + kepala tembok.</summary>
+        static void WallLine(Transform parent, Vector3 a, Vector3 b, Material wall, Material pillar)
+        {
+            Vector3 d = b - a;
+            float len = d.magnitude;
+            if (len < 0.05f) return;
+            var line = P11B.Group("Tembok_" + parent.childCount, parent);
+            line.position = (a + b) / 2f;
+            line.rotation = Quaternion.LookRotation(d.normalized, Vector3.up);   // sumbu Z lokal = sepanjang tembok
+            P11B.Box("Dinding", line, new Vector3(0f, WallH / 2f, 0f), new Vector3(0.2f, WallH, len), wall, true);
+            P11B.Box("Kepala_Tembok", line, new Vector3(0f, WallH + 0.05f, 0f), new Vector3(0.3f, 0.1f, len + 0.1f), pillar, false);
+            int pillars = Mathf.Max(2, Mathf.RoundToInt(len / 3f) + 1);
+            for (int i = 0; i < pillars; i++)
+            {
+                float t = -len / 2f + len * i / (pillars - 1);
+                P11B.Box("Pilar", line, new Vector3(0f, (WallH + 0.2f) / 2f, t), new Vector3(0.38f, WallH + 0.2f, 0.38f), pillar, false);
+            }
+        }
+
+        /// <summary>Gerbang geser logam di celah tembok (tertutup, ber-collider).</summary>
+        static void Gate(Transform parent, Vector3 center, float width, Material metal)
+        {
+            var g = P11B.Group("Gerbang_Geser", parent);
+            g.position = center;
+            P11B.Box("Daun_Gerbang", g, new Vector3(0f, 1.15f, 0f), new Vector3(width - 0.3f, 2.1f, 0.06f), P11B.Mat("M_Door_Metal"), true);
+            P11B.Box("Rel", g, new Vector3(0f, 0.02f, 0f), new Vector3(width + 1.5f, 0.04f, 0.1f), metal, false);
+            for (float x = -width / 2f + 0.35f; x <= width / 2f - 0.3f; x += 0.3f)
+                P11B.Box("Jeruji", g, new Vector3(x, 1.15f, 0.05f), new Vector3(0.04f, 2.0f, 0.04f), metal, false);
+            P11B.Box("Palang_Atas", g, new Vector3(0f, 2.15f, 0.05f), new Vector3(width - 0.3f, 0.08f, 0.06f), metal, false);
+        }
+
+        static GameObject Tire(Transform parent, Vector3 pos, Material rubber, Material metal)
+        {
+            var t = P11B.Group("Ban_Bekas", parent);
+            t.position = pos;
+            Prim(PrimitiveType.Cylinder, "Karet", t, pos, new Vector3(0.72f, 0.11f, 0.72f), rubber, false);
+            Prim(PrimitiveType.Cylinder, "Velg", t, pos, new Vector3(0.36f, 0.115f, 0.36f), metal, false);
+            return t.gameObject;
+        }
+
+        static void TireStack(Transform parent, Vector3 basePos, int count, Material rubber, Material metal)
+        {
+            for (int i = 0; i < count; i++)
+            {
+                var t = Tire(parent, basePos + new Vector3(0.03f * (i % 2 == 0 ? 1 : -1), 0.11f + i * 0.22f, 0.02f * i), rubber, metal);
+                t.transform.rotation = Quaternion.Euler(0f, i * 23f, 0f);
+            }
+        }
+
+        /// <summary>Palet kayu 1.2 x 0.8 m (3 balok bawah + 5 papan atas).</summary>
+        static Transform Pallet(Transform parent, Vector3 pos, float yaw, Material wood)
+        {
+            var p = P11B.Group("Palet", parent);
+            p.position = pos;
+            foreach (float z in new[] { -0.35f, 0f, 0.35f })
+                Prim(PrimitiveType.Cube, "Balok", p, pos + new Vector3(0f, 0.05f, z), new Vector3(1.2f, 0.1f, 0.1f), wood, false);
+            for (int i = 0; i < 5; i++)
+                Prim(PrimitiveType.Cube, "Papan", p, pos + new Vector3(-0.5f + i * 0.25f, 0.112f, 0f), new Vector3(0.14f, 0.025f, 0.8f), wood, false);
+            p.rotation = Quaternion.Euler(0f, yaw, 0f);
+            return p;
+        }
+
+        /// <summary>Rak logam berisi suku cadang GameBot bekas (kepala, lengan, roda).</summary>
+        static void SpareRack(Transform parent, Vector3 pos, Material metal, Material bot, Material rubber)
+        {
+            var r = P11B.Group("Rak_SukuCadang_GameBot", parent);
+            r.position = pos;
+            foreach (float x in new[] { -0.72f, 0.72f })
+                foreach (float z in new[] { -0.2f, 0.2f })
+                    Prim(PrimitiveType.Cube, "Kaki", r, pos + new Vector3(x, 0.6f, z), new Vector3(0.05f, 1.2f, 0.05f), metal, false);
+            foreach (float y in new[] { 0.4f, 0.9f })
+                Prim(PrimitiveType.Cube, "Papan_Rak", r, pos + new Vector3(0f, y, 0f), new Vector3(1.5f, 0.04f, 0.45f), metal, false);
+            var black = FPAssets.Mat("M_FP_MetalDark");
+            foreach (float x in new[] { -0.4f, 0.35f })
+            {
+                Prim(PrimitiveType.Cube, "Kepala_Robot", r, pos + new Vector3(x, 0.58f, 0f), new Vector3(0.34f, 0.3f, 0.3f), bot, false);
+                Prim(PrimitiveType.Cube, "Visor", r, pos + new Vector3(x, 0.6f, 0.155f), new Vector3(0.26f, 0.08f, 0.01f), black, false);
+            }
+            for (int i = 0; i < 3; i++)
+            {
+                var arm = Prim(PrimitiveType.Cylinder, "Lengan_Robot", r, pos + new Vector3(-0.45f + i * 0.4f, 0.98f, 0f), new Vector3(0.09f, 0.22f, 0.09f), bot, false);
+                arm.transform.rotation = Quaternion.Euler(0f, 0f, 90f);
+            }
+            var wheel = Prim(PrimitiveType.Cylinder, "Roda_Robot", r, pos + new Vector3(0.55f, 1.07f, 0f), new Vector3(0.3f, 0.05f, 0.3f), rubber, false);
+            wheel.transform.rotation = Quaternion.Euler(90f, 0f, 0f);
         }
 
         static void FenceLine(Transform parent, Vector3 a, Vector3 b, Material mat)

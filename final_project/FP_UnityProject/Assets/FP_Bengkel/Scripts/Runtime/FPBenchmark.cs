@@ -49,7 +49,7 @@ namespace FP
         }
 
         // ------------------------------------------------------------------ mode otomatis (argumen .exe)
-        //   GameBotLab.exe -fpautobench [n]  : n x SEBELUM lalu n x SESUDAH optimasi (default 3), lalu keluar
+        //   GameBotLab.exe -fpautobench [n]  : n x SEBELUM, n x SESUDAH optimasi, lalu n x HIGH (default 3), lalu keluar
         //   GameBotLab.exe -fpshots <folder> : screenshot semua shot kamera Siang & Malam, lalu keluar
         // Hasil benchmark masuk FP_benchmark.csv di samping .exe (sama seperti tombol B).
         void Start()
@@ -75,9 +75,9 @@ namespace FP
         IEnumerator AutoBenchmark(int repeats)
         {
             yield return new WaitForSecondsRealtime(3f);         // tunggu shader & tekstur termuat
-            foreach (bool optimized in new[] { false, true })
+            foreach (var profile in new[] { GraphicsProfile.Sebelum, GraphicsProfile.Optimized, GraphicsProfile.High })
             {
-                if (optimization != null) optimization.Apply(optimized);
+                if (optimization != null) optimization.Apply(profile);
                 yield return new WaitForSecondsRealtime(1f);
                 for (int r = 0; r < repeats; r++) yield return Run();
             }
@@ -201,7 +201,7 @@ namespace FP
             var avg = new long[sums.Length];
             for (int i = 0; i < sums.Length; i++) avg[i] = valid[i] && samples > 0 ? (long)Math.Round(sums[i] / samples) : -1;
 
-            string mode = optimization != null ? (optimization.IsOptimized ? "SESUDAH" : "SEBELUM") : "-";
+            string mode = optimization != null ? optimization.ProfileTag : "-";
             string quality = QualitySettings.names[QualitySettings.GetQualityLevel()];
             string res = Screen.width + "x" + Screen.height;
             string stamp = DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss", CultureInfo.InvariantCulture);
@@ -232,7 +232,7 @@ namespace FP
             if (director != null) director.Select(previousShot);
 
             var sb = new StringBuilder();
-            sb.AppendLine("<b>HASIL BENCHMARK (" + mode + " optimasi)</b>");
+            sb.AppendLine("<b>HASIL BENCHMARK (profil " + mode + ")</b>");
             sb.AppendLine("Quality level : " + quality + "   Resolusi: " + res);
             sb.AppendLine("FPS rata-rata : " + F(avgFps) + "   (" + F(avgMs) + " ms/frame)");
             sb.AppendLine("1% low        : " + F(low1) + " FPS   (p99 " + F(p99) + " ms)");

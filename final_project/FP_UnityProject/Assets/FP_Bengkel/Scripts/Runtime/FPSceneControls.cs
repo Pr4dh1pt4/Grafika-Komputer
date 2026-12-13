@@ -7,7 +7,8 @@ namespace FP
     /// <summary>
     /// Kontrol tingkat scene Final Project (pengganti SceneControls P11):
     ///  N = Siang/Malam runtime (lightmap ditukar, scene TIDAK dimuat ulang)
-    ///  O = optimasi grafis sebelum/sesudah     B = benchmark 10 detik
+    ///  O = profil grafis SEBELUM/SESUDAH/HIGH  B = benchmark 10 detik
+    ///  L = senter (setelah diambil dari rak dekat pintu gudang)
     ///  F = statistik rendering                  P = post-processing ON/OFF
     ///  H = HUD                                  Esc / klik = lepas / kunci kursor
     /// </summary>
@@ -21,6 +22,7 @@ namespace FP
         [SerializeField] FPBenchmark benchmark;
         [SerializeField] FPStatsOverlay stats;
         [SerializeField] GameBotActivator activator;
+        PlayerFlashlight flashlight;
 
         public const string HelpText =
             "<b>KONTROL</b>\n" +
@@ -28,10 +30,11 @@ namespace FP
             "Mouse   : arah pandang\n" +
             "V       : kamera orang ketiga / pertama\n" +
             "E       : interaksi (petunjuk muncul di tengah layar)\n" +
+            "L       : senter ON / OFF (ambil dulu di rak dekat pintu gudang)\n" +
             "N       : ganti suasana Siang / Malam\n" +
             "C       : ganti sudut kamera (showcase)\n" +
             "P       : post-processing ON / OFF\n" +
-            "O       : optimasi grafis SEBELUM / SESUDAH\n" +
+            "O       : profil grafis SEBELUM / SESUDAH / HIGH\n" +
             "B       : benchmark 10 detik (hasil ke CSV)\n" +
             "F       : statistik rendering\n" +
             "H       : sembunyikan / tampilkan HUD\n" +
@@ -50,6 +53,7 @@ namespace FP
             ApplyPostProcessing();
             P11HUD.SetHelpText(HelpText);
             P11HUD.SetStatusProvider(Status);
+            flashlight = FindAnyObjectByType<PlayerFlashlight>();
         }
 
         void Update()
@@ -89,6 +93,7 @@ namespace FP
         {
             return "<b>Suasana:</b> " + (dayNight != null ? dayNight.Label : "-") +
                    "\n<b>Grafis:</b> " + (optimization != null ? optimization.Label : "-") +
+                   (flashlight != null ? "\n<b>Senter:</b> " + flashlight.StatusLabel : "") +
                    "\n<b>GameBot:</b> " + (activator != null && activator.IsActive ? "AKTIF" : "standby") +
                    "\n<b>Post-processing:</b> " + (postProcessingOn ? "ON" : "OFF") +
                    "\n<b>Kamera:</b> " + (director != null ? director.CurrentLabel : "-") +

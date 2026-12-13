@@ -140,7 +140,7 @@ namespace FP.EditorTools
 
             // --- lampu & probe
             var L = BuildLights(lighting, refs);
-            var garden = FPGardenBuilder.Build(env, props, lighting);     // latar luar + taman kecil
+            var garden = FPGardenBuilder.Build(env, props, lighting);     // latar luar + halaman belakang
 
             // --- atmosfer & VFX
             var dustAula = Place(FPAssets.Prefab("P_VFX_DustMotes"), vfx, new Vector3(0f, 2.1f, 0f), 0f, "VFX_Debu_Aula");
@@ -212,7 +212,7 @@ namespace FP.EditorTools
                 P11B.Shot(camsRoot, "Shot 5 - Konsol & Hologram", new Vector3(-0.7f, 1.75f, -1.9f), new Vector3(-2.45f, 1.15f, 0.25f), 52f, null),
                 P11B.Shot(camsRoot, "Shot 6 - Pylon Pengisi Daya", new Vector3(3.5f, 0.6f, 0.8f), new Vector3(1.95f, 1.45f, 2.55f), 45f, null),
                 P11B.Shot(camsRoot, "Shot 7 - Orbit GameBot (sinematik)", new Vector3(0f, 2f, -2.5f), P11B.GameBotPos, 50f, null),
-                P11B.Shot(camsRoot, "Shot 8 - Taman & Fasad Bengkel", new Vector3(19.0f, 2.3f, -7.3f), new Vector3(10.0f, 1.3f, 0.8f), 58f, null),
+                P11B.Shot(camsRoot, "Shot 8 - Halaman Belakang & Fasad", new Vector3(19.0f, 2.3f, -7.3f), new Vector3(10.0f, 1.3f, 0.8f), 58f, null),
                 P11B.Shot(camsRoot, "Shot 9 - Benchmark (posisi tetap)", BenchmarkCamPos, BenchmarkCamTarget, 60f, null),
             };
             shots[6].camera.gameObject.AddComponent<CameraOrbit>().Configure(P11B.GameBotPos, 4.6f, 2.0f, 1.3f, 10f, 200f);
@@ -278,6 +278,10 @@ namespace FP.EditorTools
             var controls = systems.gameObject.AddComponent<FPSceneControls>();
             controls.Configure(allCams.ToArray(), director, dayNight, optimization, bench, stats, activator);
 
+            // --- tambahan: senter genggam (interaksi ambil + L) dan profil grafis HIGH
+            FPExtras.AddFlashlight(player.transform, props, optimization);
+            FPSurroundings.Build(env, dayNight);                    // latar sekeliling bengkel (jalan, bangunan, bukit)
+
             // --- kaca jendela bukan penghalang (occluder) untuk Occlusion Culling: tanah luar tetap terlihat
             foreach (var t in env.GetComponentsInChildren<Transform>(true).Where(t => t.name == "Kaca"))
                 GameObjectUtility.SetStaticEditorFlags(t.gameObject,
@@ -337,8 +341,7 @@ namespace FP.EditorTools
         }
 
         /// <summary>
-        /// Avatar player dari primitive (teknisi bengkel: baju kerja, rompi reflektif, helm proyek dengan
-        /// senter kepala). Terlihat di third-person, beranimasi jalan (PlayerAvatar), dan memberi bayangan.
+        /// Avatar player dari primitive (teknisi bengkel: baju kerja, rompi reflektif, helm proyek). Terlihat di third-person, beranimasi jalan (PlayerAvatar), dan memberi bayangan.
         /// Mengembalikan transform kepala (titik jangkauan interaksi).
         /// </summary>
         static Transform BuildAvatar(Transform player, FirstPersonController fpc)
@@ -405,20 +408,8 @@ namespace FP.EditorTools
             }
             foreach (var r in renderers) r.shadowCastingMode = ShadowCastingMode.On;
 
-            // senter kepala (menerangi arah pandang saat malam) + rim light lembut agar tubuh terbaca dalam gelap
-            var lampGo = new GameObject("Senter_Kepala");
-            lampGo.transform.SetParent(body, false);
-            lampGo.transform.localPosition = new Vector3(0f, 1.79f, 0.15f);
-            lampGo.transform.localRotation = Quaternion.Euler(12f, 0f, 0f);
-            var headlamp = lampGo.AddComponent<Light>();
-            headlamp.type = LightType.Spot;
-            headlamp.color = new Color(1f, 0.95f, 0.85f);
-            headlamp.intensity = 2.5f;
-            headlamp.range = 8f;
-            headlamp.spotAngle = 55f;
-            headlamp.innerSpotAngle = 30f;
-            headlamp.shadows = LightShadows.None;
-            headlamp.lightmapBakeType = LightmapBakeType.Realtime;
+            // senter kepala dihapus: diganti senter genggam (FPExtras.AddFlashlight, tombol L).
+            // rim light lembut agar tubuh terbaca dalam gelap
             var rim = P11B.PointLight(root, "RimLight_Avatar", player.position + new Vector3(0f, 2.3f, -0.9f),
                 new Color(0.75f, 0.85f, 1f), 0.7f, 3f, LightmapBakeType.Realtime, LightShadows.None);
             rim.transform.localPosition = new Vector3(0f, 2.3f, -0.9f);

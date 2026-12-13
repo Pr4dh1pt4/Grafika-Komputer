@@ -53,8 +53,8 @@ Fokus visual tetap GameBot di atas pedestal bercincin LED. Final Project menamba
 3. Player menekan tombol konsol. Pylon berdenyut makin cepat, pita energi mengalir naik, percikan listrik bertambah,
    lalu **burst partikel + gelombang kejut** muncul di pedestal. Mata GameBot menyala dan **hologram GameBot** muncul di atas konsol
    dengan efek *scan-reveal* dari bawah ke atas.
-4. Lewat **pintu taman** di dinding timur, player keluar ke **taman kecil**: jalan setapak batu, plaza bundar dengan pohon dan
-   bangku, kotak tanaman, serta deretan pohon sebagai latar.
+4. Lewat **pintu belakang** di dinding timur, player keluar ke **halaman servis** bertembok bata: lantai paving block, barang bekas di pojok-pojok, dan gerbang geser.
+   Di balik tembok terlihat deretan pohon dan kawasan industri sekitar.
 5. Player memutar panel **Siang/Malam** di dinding barat (atau tombol N). Ruangan berganti ke suasana malam:
    cahaya bulan biru, lampu bengkel menyala, neon & emission lebih menonjol. Lingkungannya sama, hanya kondisi cahayanya yang berbeda.
 
@@ -83,10 +83,11 @@ Denah (tampak atas, utara = atas):
 | **V** | Kamera orang ketiga (default, avatar terlihat) ↔ orang pertama |
 | **Shift** / **Space** | Lari / lompat |
 | **E** | Interaksi. Saat melihat objek interaktif, reticle berubah cyan dan nama aksi muncul di tengah layar |
+| **L** | Senter genggam ON/OFF (setelah diambil dari rak dinding dekat pintu gudang) |
 | **N** | Ganti suasana Siang ↔ Malam (sama dengan panel di dinding) |
 | **C** | Ganti sudut kamera showcase (9 shot, termasuk orbit sinematik dan taman) |
 | **P** | Post-processing ON/OFF (perbandingan) |
-| **O** | Setelan grafis **sebelum ↔ sesudah optimasi** |
+| **O** | Profil grafis **SEBELUM → SESUDAH optimasi → HIGH** (profil awal dipilih otomatis dari GPU) |
 | **B** | Benchmark 10 detik pada kondisi standar, hasil ke CSV + screenshot |
 | **F** | Overlay statistik rendering (FPS, ms, CPU/GPU, batches, SetPass, segitiga, shadow caster) |
 | **H** | Sembunyikan/tampilkan HUD (untuk screenshot dan video) |
@@ -156,40 +157,55 @@ Material lama Praktikum 11 (beton, bata, kayu, logam Poly Haven) tetap dipakai.
 | Barrel 03 | Model | [Poly Haven](https://polyhaven.com/a/barrel_03) – Serhii Khromov | CC0 |
 | Metal Stool 01 | Model | [Poly Haven](https://polyhaven.com/a/metal_stool_01) – Ulan Cabanilla | CC0 |
 | Garage Floor, Factory Brick, Wood Table 001, Metal Plate | Tekstur | [Poly Haven](https://polyhaven.com/textures) | CC0 |
-| Painted Wooden Bench | Model (taman, 2×) | [Poly Haven](https://polyhaven.com/a/painted_wooden_bench) | CC0 |
-| Planter Box 01 / 02 / 03 | Model (taman) | [Poly Haven](https://polyhaven.com/a/planter_box_01) | CC0 |
-| Potted Plant 04 | Model (taman, 2×) | [Poly Haven](https://polyhaven.com/a/potted_plant_04) | CC0 |
-| Boulder 01 | Model (taman) | [Poly Haven](https://polyhaven.com/a/boulder_01) | CC0 |
-| Garden Gnome | Model (taman) | [Poly Haven](https://polyhaven.com/a/garden_gnome) | CC0 |
 | Grass Ground, Stone Pathway | Tekstur (rumput, jalan batu) | [Poly Haven](https://polyhaven.com/a/grass_ground) | CC0 |
 | URP, Shader Graph, Input System | Package Unity | Unity Technologies | Unity Companion License |
-| GameBot, ChargingPylon, ControlConsole, semua tekstur `T_FP_*` dan `T_VFX_*`, kedua Shader Graph, efek suara prosedural (`FPAudio`), avatar teknisi, pohon stilasi, pagar & lampu taman | Buatan kelompok | Kelompok Murid Bapak | Milik kelompok |
+| GameBot, ChargingPylon, ControlConsole, semua tekstur `T_FP_*` dan `T_VFX_*`, kedua Shader Graph, efek suara prosedural (`FPAudio`), avatar teknisi, pohon stilasi, tembok halaman, barang bekas & rak suku cadang, lampu halaman, latar kawasan industri | Buatan kelompok | Kelompok Murid Bapak | Milik kelompok |
 
 ---
 
-### Latar luar & taman kecil
+### Halaman belakang bengkel (sisi timur)
 
-Sisi timur bengkel kini bukan ruang kosong: dari jendela dan **pintu taman** terlihat halaman berumput.
+Lewat **pintu belakang** di dinding timur, player keluar ke halaman servis berlantai paving block yang dikelilingi tembok bata.
+Versi awal berupa taman berumput berpagar kayu; diganti agar lebih berkesan bengkel (`FPGardenBuilder`,
+menu `Final Project > Tambahan > Ganti Taman jadi Halaman Belakang`).
 
 | Elemen | Isi | Catatan |
 |---|---|---|
-| Halaman | Rumput 12 × 16 m (`grass_ground`), pagar kayu di tiga sisi | Collider tak terlihat setinggi 2.5 m di pagar agar player tidak keluar area |
-| Jalan & plaza | Jalan setapak batu (`stone_pathway`) dari pintu ke plaza bundar ⌀ 4.4 m | Tiling = 1 / ukuran nyata tekstur (sama seperti P11) |
-| Titik fokus taman | Pohon dalam pot batu di tengah plaza, dua bangku saling berhadapan | Bangku Poly Haven |
-| Tanaman & dekorasi | Kotak tanaman di bawah jendela & sudut, pot tanaman di sisi pintu, batu besar, kurcaci taman | Semua Poly Haven CC0, dikonversi lewat pipeline P11 |
-| Pohon | 5 pohon taman + ±24 pohon latar di luar pagar | **Buatan kelompok** (batang + kanopi low-poly). Pohon Poly Haven ditolak karena 2–4 juta segitiga per pohon |
-| Lampu taman | 4 tiang lampu + lampu dinding di atas pintu | Hanya menyala saat Malam (Realtime, tanpa bayangan) |
-| Papan "TAMAN GAMEBOT" | Papan kayu di jalur masuk | Interaksi **Info** (E) |
+| Lantai | Seluruhnya **paving block** 12 × 16 m (`stone_pathway`), marka kuning area servis | Masuk lightmap (skala 0.3) |
+| Tembok | Tembok bata (`factory_brick`) setinggi 2.6 m dengan pilar & kepala tembok beton, **gerbang geser** logam di sisi selatan | Collider pada tembok & gerbang, player tidak bisa keluar area |
+| Barang bekas | Tumpukan ban (pojok timur laut), rongsokan logam & blok mesin di atas palet (pojok tenggara), palet bertumpuk, peti & drum oli, rak suku cadang GameBot bekas | Primitive buatan kelompok + peti/drum Poly Haven. Tidak masuk lightmap (probe), tetap memberi bayangan |
+| Pohon latar | ±24 pohon di luar tembok | **Buatan kelompok** (batang + kanopi low-poly). Pohon Poly Haven ditolak karena 2–4 juta segitiga per pohon |
+| Lampu halaman | 4 tiang lampu dekat tembok + lampu dinding di atas pintu | Hanya menyala saat Malam (Realtime, tanpa bayangan) |
+| Papan "HALAMAN SERVIS" | Papan di dekat pintu | Interaksi **Info** (E) |
 
-Aset taman diunduh & dikonversi dengan [`tools/fp_garden_assets.py`](tools/fp_garden_assets.py), yang memakai ulang
+Aset Poly Haven diunduh & dikonversi dengan [`tools/fp_garden_assets.py`](tools/fp_garden_assets.py), yang memakai ulang
 `download_polyhaven.py` dan `p11_prepare_assets.py` dari Praktikum 11 (FBX skala meter, pivot di bawah, ARM → Metallic+Smoothness/AO).
-Agar tetap ringan, tanah latar dan pohon latar **tidak masuk lightmap** (diterangi light probe & ambient) dan pohon latar **tidak memberi bayangan**.
-Halaman memakai skala lightmap 0.3 dan diberi Light Probe Group sendiri untuk player saat di luar.
+Agar tetap ringan, tanah latar, pohon latar, dan barang bekas **tidak masuk lightmap** (diterangi light probe & ambient), pohon latar **tidak memberi bayangan**.
+Halaman diberi Light Probe Group sendiri untuk player saat di luar.
+
+> Screenshot di bawah masih versi taman; ambil ulang setelah halaman belakang selesai (**isi**).
 
 | Siang | Malam |
 |---|---|
 | ![Taman siang](screenshots/taman_siang.png) | ![Taman malam](screenshots/taman_malam.png) |
 | ![Player di taman, siang](screenshots/taman_player_siang.png) | ![Player di taman, malam](screenshots/taman_player_malam.png) |
+
+### Latar sekeliling (kawasan industri)
+
+Agar bengkel tidak tampak berdiri di lapangan kosong, sisi utara, selatan, dan barat diisi kawasan industri kecil
+(`FPSurroundings`, menu `Final Project > Tambahan > Pasang Latar Sekeliling`):
+
+| Elemen | Isi |
+|---|---|
+| Halaman & jalan | Halaman beton di sekeliling bengkel, jalan aspal di barat dan selatan dengan marka putus-putus dan trotoar |
+| Bangunan tetangga | 7 bangunan (Gudang 02, Bengkel Las, Toko Suku Cadang, Pabrik "Robotika Nusantara", kantor, dua gudang) dengan jendela, rolling door, ventilasi atap, papan nama |
+| Properti | 4 kontainer 20 ft (satu ditumpuk) di halaman, tiang listrik dengan kabel melendut, lampu jalan |
+| Latar jauh | Deretan pohon di belakang bangunan dan 12 bukit rendah di cakrawala yang memudar oleh fog |
+| Malam | Sebagian jendela bangunan dan lampu jalan menyala (emission + halo additive, **tanpa** komponen Light) |
+
+Semua dibuat dari primitive dengan material bersama (tekstur bata, pelat logam, beton P11 + warna polos), **tidak masuk lightmap**
+(tidak perlu bake ulang), **tidak memberi bayangan** kecuali badan kontainer, dan ditandai *Batching Static* + *Occludee Static*.
+Area ini tidak terjangkau player, sehingga tidak diberi collider.
 
 ## 6. Lighting
 
@@ -234,7 +250,7 @@ Lampu yang memang dinyalakan/dimatikan player sengaja dibuat **Realtime** agar k
 | Lampu bengkel, lampu plafon, lampu gudang | Mati (bisa dinyalakan) | Menyala (bisa dimatikan, tiap kelompok lewat saklarnya sendiri) |
 | Post-processing | `PP_Day`: ACES, sedikit hangat, bloom lembut | `PP_Night`: ACES, kontras lebih tinggi, warna dingin, bloom & vignette lebih kuat |
 | Efek | Berkas cahaya + debu emas di jendela | Debu kebiruan, emission & neon menonjol |
-| Taman | Disinari matahari, bayangan pohon & bangku jelas | Cahaya bulan + 4 lampu taman & lampu dinding (hangat) |
+| Halaman belakang | Disinari matahari, bayangan tembok & barang bekas jelas | Cahaya bulan + 4 lampu halaman & lampu dinding (hangat) |
 
 | Siang | Malam |
 |---|---|
@@ -299,10 +315,11 @@ Tekstur partikel (`T_VFX_*`) dibuat sendiri.
 | 2 | **Ganti suasana Siang/Malam** | Panel dinding barat (atau N) | Fade, lighting scenario ditukar, teks panel SIANG/MALAM, indikator berubah warna |
 | 3 | **Saklar lampu** (bengkel, plafon, gudang) | 3 saklar di dinding barat: dua di kiri pintu gudang, satu di kanan pintu (lampu gudang) | Lampu on/off, bohlam/tabung TL padam, tuas berputar, indikator hijau/merah |
 | 4 | **Ganti warna neon** | Papan neon | Neon & point light berganti palet warna |
-| 5 | **Buka/tutup pintu** (gudang & **taman**) | Pintu gudang (barat), pintu taman (timur) | Pintu berputar pada engsel; pintu taman membuka ke luar menuju halaman |
-| 6 | **Info objek** | GameBot, pylon, tool chest, monitor, papan taman | Panel info (asal aset, material, LOD) |
+| 5 | **Buka/tutup pintu** (gudang & **halaman belakang**) | Pintu gudang (barat), pintu belakang (timur) | Pintu berputar pada engsel; pintu belakang membuka ke luar menuju halaman |
+| 6 | **Info objek** | GameBot, pylon, tool chest, monitor, papan halaman | Panel info (asal aset, material, LOD) |
+| 7 | **Ambil & nyalakan senter** | Rak senter di dinding barat (dekat pintu gudang), lalu tombol **L** | Senter di rak hilang dan muncul di tangan avatar, bunyi klik, cahaya berkedip singkat lalu menyala, status "Senter" di HUD. Spot light Realtime selalu mengarah ke titik yang dilihat kamera (orang ketiga maupun pertama), sehingga gudang yang gelap bisa diterangi. Bayangan senter mati di profil SESUDAH optimasi |
 
-**Player & kamera.** Player adalah avatar teknisi (baju kerja, rompi reflektif, helm proyek dengan senter kepala) yang disusun dari
+**Player & kamera.** Player adalah avatar teknisi (baju kerja, rompi reflektif, helm proyek; senter genggam bisa diambil di rak dekat pintu gudang) yang disusun dari
 primitive dan dianimasikan secara prosedural (`PlayerAvatar`: kaki & lengan berayun mengikuti kecepatan). Kamera default **orang ketiga**
 di belakang bahu dengan *spherecast* agar maju saat terhalang dinding. Tombol **V** beralih ke orang pertama, dan tubuh tetap memberi
 bayangan (*Shadows Only*). Player berada di layer *Ignore Raycast* sehingga raycast interaksi dan kamera tidak mengenai tubuh sendiri.
@@ -341,7 +358,7 @@ Dua **Global Volume** (Day & Night) dengan bobot yang diatur script, plus volume
 | 5 Konsol & hologram | (−0.7, 1.75, −1.9) → konsol | 52° | Interaksi utama + Shader Graph hologram |
 | 6 Pylon | (3.5, 0.6, 0.8) → pylon kanan (low angle) | 45° | Model Blender + shader energi |
 | 7 Orbit sinematik | mengitari GameBot, r 4.6 m | 50° | Video demo |
-| 8 Taman & fasad | (19.0, 2.3, −7.3) → pintu taman | 58° | Latar luar, taman, dan bengkel dari luar |
+| 8 Halaman belakang & fasad | (19.0, 2.3, −7.3) → pintu belakang | 58° | Halaman servis dan bengkel dari luar |
 | 9 Benchmark | (6.2, 2.7, −4.3) → aula | 60° | Posisi tetap untuk pengukuran |
 
 ---
@@ -373,6 +390,34 @@ Langkah lengkap: [`docs/PANDUAN_OPTIMASI_PROFILING.md`](docs/PANDUAN_OPTIMASI_PR
 | 6 | **Bloom & partikel** | bloom downscale Half, debu ambient maks 600 | downscale Quarter, debu maks 40 % | Biaya post-process & overdraw turun |
 
 Static batching (objek statis), baked lighting untuk fill, dan material bersama (prefab) sudah dipakai di kedua mode.
+
+### Profil grafis & pemilihan otomatis per perangkat
+
+Selain SEBELUM dan SESUDAH, ada profil **HIGH** untuk GPU yang lebih kuat. Saat aplikasi dibuka, `OptimizationToggle` membaca
+`SystemInfo.graphicsDeviceName` dan VRAM: GPU terintegrasi (Intel Iris Xe / UHD, AMD Radeon Graphics APU, VRAM < 2 GB) langsung memakai
+**SESUDAH optimasi** (target 60 FPS), sedangkan GPU diskrit memakai **HIGH**. Tombol **O** tetap bisa memilih profil mana pun.
+
+| Profil | Quality level | Isi | Untuk |
+|---|---|---|---|
+| SEBELUM | `PC` | setelan Praktikum 11 (lihat tabel di atas) | pembanding |
+| SESUDAH | `FP_Optimized` | 6 tindakan optimasi di atas | GPU terintegrasi, target 60 FPS |
+| HIGH | `FP_High` | setelan P11 + **MSAA 4×**, main light shadow **4096**, shadow distance **50 m**, bloom high quality, occlusion culling tetap aktif | GPU diskrit |
+
+`-fpautobench 3` kini mengukur ketiga profil berurutan (3× SEBELUM, 3× SESUDAH, 3× HIGH).
+
+### Perangkat uji kedua: GPU terintegrasi
+
+- **Perangkat:** Lenovo Yoga 7, GPU **Intel Iris Xe Graphics**, CPU **(isi)**, RAM **(isi)**, Windows 11, 1920×1080.
+- **Target:** 60 FPS dengan profil SESUDAH optimasi.
+
+| Metrik | SEBELUM | SESUDAH | HIGH |
+|---|---|---|---|
+| FPS rata-rata | (isi) | (isi) | (isi) |
+| Frame time rata-rata (ms) | (isi) | (isi) | (isi) |
+| 1% low FPS | (isi) | (isi) | (isi) |
+| GPU (ms) | (isi) | (isi) | (isi) |
+| Draw calls | (isi) | (isi) | (isi) |
+| Shadow casters | (isi) | (isi) | (isi) |
 
 ### Hasil sebelum–sesudah (median 3×, kondisi benchmark sama)
 
